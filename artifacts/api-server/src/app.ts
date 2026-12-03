@@ -1,4 +1,5 @@
 import express, { type Express } from "express";
+import path from "node:path";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import { clerkMiddleware } from "@clerk/express";
@@ -114,6 +115,19 @@ app.use(
 if (process.env.NODE_ENV !== "test") app.use("/api", createWriteLimiter());
 app.use("/api", router);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'API endpoint not found', code: 'not_found' }));
+const webRoot = process.env.NABYA_WEB_ROOT;
+if (webRoot) {
+  const staticDirectory = path.resolve(webRoot);
+  app.use((_req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+  app.use(express.static(staticDirectory));
+  app.get('/{*path}', (req, res, next) => {
+    if (path.extname(req.path)) return next();
+    res.sendFile(path.join(staticDirectory, 'index.html'));
+  });
+}
 app.use(apiErrorHandler);
 
 export default app;

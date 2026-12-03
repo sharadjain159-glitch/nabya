@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/dist
+**/.env*
+**/*.local.env
+backups
+reports
+screenshots
+test-results
