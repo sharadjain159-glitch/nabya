@@ -1,0 +1,62 @@
+{
+  "new_lead": [
+    "ready_to_contact",
+    "interested",
+    "declined",
+    "not_interested"
+  ],
+  "ready_to_contact": [
+    "contacted",
+    "interested",
+    "declined",
+    "not_interested"
+  ],
+  "contacted": [
+    "replied",
+    "interested",
+    "not_interested"
+  ],
+  "replied": [
+    "interested",
+    "not_interested"
+  ],
+  "interested": [
+    "application_started",
+    "not_interested"
+  ],
+  "application_started": [
+    "information_submitted",
+    "more_information_required",
+    "not_interested"
+  ],
+  "information_submitted": [
+    "under_review",
+    "more_information_required"
+  ],
+  "more_information_required": [
+    "information_submitted",
+    "rejected"
+  ],
+  "under_review": [
+    "more_information_required",
+    "approved",
+    "rejected"
+  ],
+  "approved": [
+    "active",
+    "suspended",
+    "deactivated"
+  ],
+  "active": [
+    "suspended",
+    "deactivated"
+  ],
+  "suspended": [
+    "active",
+    "deactivated"
+  ],
+  "declined": [],
+  "not_interested": [],
+  "rejected": [],
+  "deactivated": []
+}

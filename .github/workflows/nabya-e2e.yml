@@ -1,0 +1,56 @@
+name: NABYA browser regressions
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    environment: nabya-e2e
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      NABYA_E2E_BASE_URL: ${{ secrets.NABYA_E2E_BASE_URL }}
+      NABYA_E2E_DATABASE_URL: ${{ secrets.NABYA_E2E_DATABASE_URL }}
+      DATABASE_URL: ${{ secrets.NABYA_E2E_DATABASE_URL }}
+      CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+      NABYA_E2E_ENV: staging
+      NABYA_E2E_REQUIRE_ACCOUNTS: "true"
+      NABYA_E2E_MUTATIONS: isolated
+      NABYA_E2E_ISOLATED_DATA: "true"
+      NABYA_E2E_CONFIRM_DISPOSABLE_DATA: "true"
+      NABYA_E2E_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Configure private test environment file
+        run: printf 'NABYA_E2E_ENV_FILE=%s/nabya-e2e.env\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Provision disposable Clerk accounts
+        run: pnpm run e2e:prepare
+      - name: Reset disposable database
+        run: pnpm --filter @workspace/api-server run e2e:reset
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Install Playwright video support
+        run: pnpm exec playwright install ffmpeg
+      - name: Run signed-in browser regressions
+        run: pnpm test:e2e
+      - name: Delete disposable Clerk accounts
+        if: always()
+        run: pnpm run e2e:cleanup

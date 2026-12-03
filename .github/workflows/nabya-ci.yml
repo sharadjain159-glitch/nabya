@@ -1,0 +1,70 @@
+name: NABYA typecheck and unit tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main, 'release/**']
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: nabya_ci_only
+          POSTGRES_DB: nabya_test
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: test
+      # Disposable service container on the runner. lib/db refuses any
+      # non-local DATABASE_URL under NODE_ENV=test.
+      DATABASE_URL: postgres://postgres:nabya_ci_only@127.0.0.1:5432/nabya_test
+      # clerkMiddleware throws on every request without keys. These are
+      # obvious placeholders, not secrets; no Stripe key is set on purpose.
+      CLERK_SECRET_KEY: sk_test_dummy_placeholder
+      CLERK_PUBLISHABLE_KEY: pk_test_ZHVtbXkuY2xlcmsuYWNjb3VudHMuZGV2JA
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      # pnpm must exist before setup-node so that `cache: pnpm` can find it.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Create schema in the disposable database
+        run: pnpm --filter @workspace/db run push-force
+      - name: API tests
+        run: pnpm --filter @workspace/api-server test
+      - name: Isolated LIVE-mode financial simulations
+        run: pnpm --filter @workspace/api-server run test:live-paths
+      - name: Frontend tests
+        run: pnpm --filter @workspace/nabya test
+      - name: Release configuration tests
+        run: node --test scripts/release/*.test.mjs scripts/operations/*.test.mjs
+      - name: Compile production artifacts
+        env:
+          NODE_ENV: production
+          PORT: 21266
+          BASE_PATH: /
+        run: pnpm --filter @workspace/api-server run build && pnpm --filter @workspace/nabya run build

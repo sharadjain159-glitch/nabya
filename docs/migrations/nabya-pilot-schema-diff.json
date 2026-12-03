@@ -1,0 +1,828 @@
+{
+  "columns": {
+    "added": [
+      {
+        "table_name": "marketplace_acquisition_leads",
+        "column_name": "driver_eligibility_approved_at",
+        "ordinal_position": 31,
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "stripe_mode",
+        "ordinal_position": 2,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "stripe_account_id",
+        "ordinal_position": 3,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "stripe_payout_id",
+        "ordinal_position": 4,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "owner_user_id",
+        "ordinal_position": 5,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "recipient_type",
+        "ordinal_position": 6,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "status",
+        "ordinal_position": 7,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "amount_cents",
+        "ordinal_position": 8,
+        "udt_name": "int4",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": 32,
+        "numeric_scale": 0,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "currency",
+        "ordinal_position": 9,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "arrival_date",
+        "ordinal_position": 10,
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "failure_code",
+        "ordinal_position": 11,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "last_event_id",
+        "ordinal_position": 12,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "column_name": "observed_at",
+        "ordinal_position": 13,
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversion_contexts",
+        "column_name": "payment_id",
+        "ordinal_position": 1,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversion_contexts",
+        "column_name": "user_id",
+        "ordinal_position": 2,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversion_contexts",
+        "column_name": "attribution",
+        "ordinal_position": 3,
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversion_contexts",
+        "column_name": "created_at",
+        "ordinal_position": 4,
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "id",
+        "ordinal_position": 1,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "event_key",
+        "ordinal_position": 2,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "name",
+        "ordinal_position": 3,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "occurred_at",
+        "ordinal_position": 4,
+        "udt_name": "timestamptz",
+        "is_nullable": "NO",
+        "column_default": "now()",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "origin",
+        "ordinal_position": 5,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "environment",
+        "ordinal_position": 6,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "user_id",
+        "ordinal_position": 7,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "subject_id",
+        "ordinal_position": 8,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "service",
+        "ordinal_position": 9,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "resource_type",
+        "ordinal_position": 10,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "order_id",
+        "ordinal_position": 11,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "ride_id",
+        "ordinal_position": 12,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "payment_id",
+        "ordinal_position": 13,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "session_id",
+        "ordinal_position": 14,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "value_cents",
+        "ordinal_position": 15,
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": 32,
+        "numeric_scale": 0,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "currency",
+        "ordinal_position": 16,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "column_name": "attribution",
+        "ordinal_position": 17,
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "column_name": "stripe_live_account_id",
+        "ordinal_position": 13,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "column_name": "stripe_live_account_status",
+        "ordinal_position": 14,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": "'not_started'::text",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "column_name": "stripe_live_charges_enabled",
+        "ordinal_position": 15,
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "column_name": "stripe_live_payouts_enabled",
+        "ordinal_position": 16,
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "column_name": "stripe_live_details_submitted",
+        "ordinal_position": 17,
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "column_name": "stripe_live_requirements",
+        "ordinal_position": 18,
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_orders",
+        "column_name": "delivery_settlement_policy",
+        "ordinal_position": 20,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_orders",
+        "column_name": "pricing_snapshot",
+        "ordinal_position": 21,
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payment_attempts",
+        "column_name": "stripe_charge_id",
+        "ordinal_position": 24,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payment_attempts",
+        "column_name": "stripe_balance_transaction_id",
+        "ordinal_position": 25,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payment_attempts",
+        "column_name": "stripe_processing_fee_cents",
+        "ordinal_position": 26,
+        "udt_name": "int4",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": 32,
+        "numeric_scale": 0,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payment_attempts",
+        "column_name": "stripe_destination_account_id",
+        "ordinal_position": 27,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payment_attempts",
+        "column_name": "stripe_mode",
+        "ordinal_position": 28,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": "'test'::text",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "policy_version",
+        "ordinal_position": 18,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "stripe_destination_account_id",
+        "ordinal_position": 19,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "stripe_charge_id",
+        "ordinal_position": 20,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "stripe_transfer_group",
+        "ordinal_position": 21,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "next_retry_at",
+        "ordinal_position": 22,
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "first_attempt_at",
+        "ordinal_position": 23,
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "last_attempt_at",
+        "ordinal_position": 24,
+        "udt_name": "timestamptz",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "recipient_owner_id",
+        "ordinal_position": 25,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_payouts",
+        "column_name": "stripe_transfer_attempt_key",
+        "ordinal_position": 26,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_provider_accounts",
+        "column_name": "stripe_live_account_id",
+        "ordinal_position": 13,
+        "udt_name": "text",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_provider_accounts",
+        "column_name": "stripe_live_account_status",
+        "ordinal_position": 14,
+        "udt_name": "text",
+        "is_nullable": "NO",
+        "column_default": "'not_started'::text",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_provider_accounts",
+        "column_name": "stripe_live_charges_enabled",
+        "ordinal_position": 15,
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_provider_accounts",
+        "column_name": "stripe_live_payouts_enabled",
+        "ordinal_position": 16,
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_provider_accounts",
+        "column_name": "stripe_live_details_submitted",
+        "ordinal_position": 17,
+        "udt_name": "bool",
+        "is_nullable": "NO",
+        "column_default": "false",
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_provider_accounts",
+        "column_name": "stripe_live_requirements",
+        "ordinal_position": 18,
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      },
+      {
+        "table_name": "marketplace_rides",
+        "column_name": "pricing_snapshot",
+        "ordinal_position": 17,
+        "udt_name": "jsonb",
+        "is_nullable": "YES",
+        "column_default": null,
+        "numeric_precision": null,
+        "numeric_scale": null,
+        "character_maximum_length": null
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  "constraints": {
+    "added": [
+      {
+        "table_name": "marketplace_conversion_contexts",
+        "constraint_name": "marketplace_conversion_contexts_pkey",
+        "constraint_type": "p",
+        "definition": "PRIMARY KEY (payment_id)"
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "constraint_name": "marketplace_conversions_pkey",
+        "constraint_type": "p",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "constraint_name": "marketplace_bank_payout_evidence_mode_check",
+        "constraint_type": "c",
+        "definition": "CHECK ((stripe_mode = ANY (ARRAY['test'::text, 'live'::text])))"
+      },
+      {
+        "table_name": "marketplace_provider_accounts",
+        "constraint_name": "marketplace_provider_accounts_stripe_live_status_check",
+        "constraint_type": "c",
+        "definition": "CHECK ((stripe_live_account_status = ANY (ARRAY['not_started'::text, 'pending'::text, 'active'::text, 'restricted'::text])))"
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "constraint_name": "marketplace_driver_accounts_stripe_live_status_check",
+        "constraint_type": "c",
+        "definition": "CHECK ((stripe_live_account_status = ANY (ARRAY['not_started'::text, 'pending'::text, 'active'::text, 'restricted'::text])))"
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "constraint_name": "marketplace_bank_payout_evidence_status_check",
+        "constraint_type": "c",
+        "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'in_transit'::text, 'paid'::text, 'failed'::text, 'canceled'::text])))"
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "constraint_name": "marketplace_bank_payout_evidence_amount_check",
+        "constraint_type": "c",
+        "definition": "CHECK (((amount_cents > 0) AND (currency = 'aud'::text)))"
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "constraint_name": "marketplace_bank_payout_evidence_pkey",
+        "constraint_type": "p",
+        "definition": "PRIMARY KEY (id)"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  "indexes": {
+    "added": [
+      {
+        "table_name": "marketplace_provider_accounts",
+        "index_name": "marketplace_provider_accounts_stripe_live_account_idx",
+        "definition": "CREATE UNIQUE INDEX marketplace_provider_accounts_stripe_live_account_idx ON public.marketplace_provider_accounts USING btree (stripe_live_account_id)"
+      },
+      {
+        "table_name": "marketplace_driver_accounts",
+        "index_name": "marketplace_driver_accounts_stripe_live_account_idx",
+        "definition": "CREATE UNIQUE INDEX marketplace_driver_accounts_stripe_live_account_idx ON public.marketplace_driver_accounts USING btree (stripe_live_account_id)"
+      },
+      {
+        "table_name": "marketplace_conversion_contexts",
+        "index_name": "marketplace_conversion_contexts_pkey",
+        "definition": "CREATE UNIQUE INDEX marketplace_conversion_contexts_pkey ON public.marketplace_conversion_contexts USING btree (payment_id)"
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "index_name": "marketplace_conversions_pkey",
+        "definition": "CREATE UNIQUE INDEX marketplace_conversions_pkey ON public.marketplace_conversions USING btree (id)"
+      },
+      {
+        "table_name": "marketplace_conversions",
+        "index_name": "marketplace_conversions_event_key_idx",
+        "definition": "CREATE UNIQUE INDEX marketplace_conversions_event_key_idx ON public.marketplace_conversions USING btree (event_key)"
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "index_name": "marketplace_bank_payout_evidence_pkey",
+        "definition": "CREATE UNIQUE INDEX marketplace_bank_payout_evidence_pkey ON public.marketplace_bank_payout_evidence USING btree (id)"
+      },
+      {
+        "table_name": "marketplace_bank_payout_evidence",
+        "index_name": "marketplace_bank_payout_evidence_owner_idx",
+        "definition": "CREATE INDEX marketplace_bank_payout_evidence_owner_idx ON public.marketplace_bank_payout_evidence USING btree (owner_user_id)"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  "extras": {
+    "added": [
+      {
+        "kind": "rls",
+        "name": "marketplace_conversion_contexts",
+        "fingerprint": "false:false"
+      },
+      {
+        "kind": "rls",
+        "name": "marketplace_conversions",
+        "fingerprint": "false:false"
+      },
+      {
+        "kind": "rls",
+        "name": "marketplace_bank_payout_evidence",
+        "fingerprint": "false:false"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  }
+}

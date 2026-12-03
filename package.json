@@ -1,0 +1,24 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "preinstall": "node -e \"const agent = process.env.npm_config_user_agent; if (agent && !agent.startsWith('pnpm/')) { console.error('Use pnpm instead'); process.exit(1) }\"",
+    "test": "pnpm --filter @workspace/api-server test && pnpm --filter @workspace/nabya test",
+    "test:e2e": "playwright test --config=artifacts/nabya/playwright.config.mjs",
+    "e2e:prepare": "node scripts/e2e/prepare-nabya-e2e.mjs",
+    "e2e:cleanup": "node scripts/e2e/cleanup-nabya-e2e.mjs",
+    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
+  },
+  "private": true,
+  "dependencies": {
+    "@replit/connectors-sdk": "^0.4.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "prettier": "^3.9.6",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,29 @@
+kind = "web"
+previewPath = "/"
+title = "NABYA Marketplace"
+description = "An Australian marketplace for Food, Pharmacy, Grocery, Shopping, Parcel, Laundry, Trades and Rides, connecting customers with independent service partners."
+version = "1.0.0"
+id = "artifacts/nabya"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21266
+
+[services.development]
+run = "pnpm --filter @workspace/nabya run dev"
+
+[services.production]
+# Validated-source guard; not a production migration hook.
+build = ["sh", "-c", "node scripts/release/check-release.mjs --publish && NODE_ENV=production PORT=21266 BASE_PATH=/ pnpm --filter @workspace/nabya run build"]
+serve = "static"
+publicDir = "artifacts/nabya/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21266"
+BASE_PATH = "/"

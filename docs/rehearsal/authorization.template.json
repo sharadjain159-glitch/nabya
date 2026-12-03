@@ -1,0 +1,49 @@
+{
+  "approval": {
+    "approved": false,
+    "reference": "",
+    "ownerRole": "",
+    "expiresAt": ""
+  },
+  "isolation": {
+    "dedicatedNonproductionCluster": false,
+    "noSensitiveData": false,
+    "outboundMoneyAndNotificationsBlocked": false,
+    "databaseName": "",
+    "resourceId": "",
+    "sourceService": "nabya_rehearsal_source",
+    "restoreService": "nabya_rehearsal_restore",
+    "serviceConfigurationReviewed": false
+  },
+  "baseline": {
+    "kind": "synthetic",
+    "reviewReference": "",
+    "artifactPath": "",
+    "sha256": "",
+    "schemaMatchesReviewedProductionBaseline": false,
+    "legacyFixturesVerified": false
+  },
+  "historicalModes": {
+    "evidencePath": "",
+    "sha256": "",
+    "allAttemptsClassified": false,
+    "allHistoricalAttemptsVerifiedTest": false,
+    "independentlyReviewed": false
+  },
+  "backup": {
+    "method": "physical-pg-basebackup",
+    "capabilityVerified": false,
+    "replicationService": "nabya_rehearsal_replication",
+    "restoreOwnerRole": "",
+    "postgresMajor": 16,
+    "clusterContainsOnlyApprovedNonSensitiveDatabases": false,
+    "userTablespacesAbsent": false,
+    "restoreProcedureReviewed": false
+  },
+  "previousRelease": {
+    "artifactPath": "",
+    "sha256": "",
+    "reviewReference": "",
+    "startupAndRollbackCommandsReviewed": false
+  }
+}

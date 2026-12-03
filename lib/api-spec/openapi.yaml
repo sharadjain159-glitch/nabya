@@ -1,0 +1,4298 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: NABYA marketplace API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: marketplace
+    description: Customer marketplace operations
+  - name: operations
+    description: Provider and operational workflows
+  - name: newsletter
+    description: Public newsletter consent and subscription management
+  - name: storage
+    description: Private worker document upload operations
+  - name: admin
+    description: NABYA administration
+paths:
+  /conversions/intents:
+    post:
+      operationId: recordConversionIntent
+      tags: [marketplace]
+      summary: Record an allowlisted first-party intent (never a server conversion)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConversionIntentInput"
+      responses:
+        "202": { description: Accepted or safely suppressed }
+        "400": { description: Invalid or server-only event }
+        "401": { description: Registration intent requires authentication }
+  /conversions/signup:
+    post:
+      operationId: recordCompletedSignup
+      tags: [marketplace]
+      summary: Validate a completed Clerk signup against its authenticated session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompletedSignupSignal"
+      responses:
+        "202": { description: Accepted or safely suppressed }
+        "400": { description: Invalid signal }
+        "401": { description: Authentication required }
+        "403": { description: Not the newly completed signup session }
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /acquisition/interest:
+    post:
+      operationId: createAcquisitionInterest
+      tags: [operations]
+      summary: Register public provider interest
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionInterestInput" } } } }
+      responses:
+        "201": { description: Interest registered, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionInterestAcknowledgement" } } } }
+        "400": { description: Invalid interest }
+        "409": { description: An existing interest was found }
+  /newsletter/subscriptions:
+    post:
+      operationId: createNewsletterSubscription
+      tags: [newsletter]
+      summary: Record a pending newsletter opt-in request
+      description: Records explicit consent but never sends an email. New subscriptions remain pending confirmation until a verified email provider is configured.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterSubscriptionInput"
+      responses:
+        "202":
+          description: Request accepted or safely suppressed from duplicate disclosure
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterRequestAcknowledgement"
+        "400": { description: Invalid request or consent not granted }
+        "429": { description: Too many requests }
+  /newsletter/confirm:
+    post:
+      operationId: confirmNewsletterSubscription
+      tags: [newsletter]
+      summary: Confirm a newsletter subscription using a one-time token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterTokenInput"
+      responses:
+        "200":
+          description: Confirmation accepted or token invalid/expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterRequestAcknowledgement"
+  /newsletter/unsubscribe:
+    post:
+      operationId: unsubscribeNewsletter
+      tags: [newsletter]
+      summary: Unsubscribe using a one-time token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterTokenInput"
+      responses:
+        "200":
+          description: Unsubscription accepted or token invalid/expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterRequestAcknowledgement"
+  /admin/newsletter/subscribers:
+    get:
+      operationId: listAdminNewsletterSubscribers
+      tags: [newsletter, admin]
+      summary: List newsletter subscriptions for authorized admins
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: query, name: status, required: false, schema: { type: string, enum: [pending_confirmation, active, unsubscribed, suppressed] } }
+        - { in: query, name: segment, required: false, schema: { type: string, enum: [customer_updates, provider_updates, both] } }
+        - { in: query, name: limit, required: false, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+        - { in: query, name: offset, required: false, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        "200":
+          description: Paginated subscriber records (PII visible to admins only)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterAdminListResponse"
+        "401": { description: Authentication required }
+        "403": { description: Admin access required }
+  /admin/newsletter/subscribers/{subscriberId}/suppress:
+    post:
+      operationId: suppressAdminNewsletterSubscriber
+      tags: [newsletter, admin]
+      summary: Suppress a newsletter subscriber from future sending
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: subscriberId, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterSuppressionInput"
+      responses:
+        "200":
+          description: Subscriber suppressed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsletterSubscriber"
+        "401": { description: Authentication required }
+        "403": { description: Admin access required }
+        "404": { description: Subscriber not found }
+  /admin/newsletter/subscribers/{subscriberId}/events:
+    get:
+      operationId: listAdminNewsletterSubscriberEvents
+      tags: [newsletter, admin]
+      summary: List the consent and suppression audit events for a subscriber
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: subscriberId, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Audit events for an existing subscriber
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/NewsletterEvent" }
+        "401": { description: Authentication required }
+        "403": { description: Admin access required }
+        "404": { description: Subscriber not found }
+  /acquisition/me:
+    get:
+      operationId: getMyAcquisitionLead
+      tags: [operations]
+      description: Returns the signed-in applicant's linked progress. On first access, a verified primary account email may atomically claim the matching unclaimed interest record without creating operational ownership or changing review state.
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Linked lead and progress, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionProgress" } } } }
+        "401": { description: Authentication required }
+        "404": { description: No linked lead }
+  /acquisition/support:
+    get:
+      operationId: listMyAcquisitionSupportCases
+      tags: [operations]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Support cases, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AcquisitionSupportCase" } } } } }
+        "401": { description: Authentication required }
+    post:
+      operationId: createMyAcquisitionSupportCase
+      tags: [operations]
+      security: [{ clerkSession: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionSupportCaseInput" } } } }
+      responses:
+        "201": { description: Case created, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionSupportCase" } } } }
+        "401": { description: Authentication required }
+        "404": { description: No linked lead }
+  /admin/acquisition/leads:
+    get:
+      operationId: listAcquisitionLeads
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      responses: { "200": { description: Leads, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AcquisitionLead" } } } } }, "401": { description: Authentication required }, "404": { description: Admin access unavailable } }
+    post:
+      operationId: createAcquisitionLead
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLeadInput" } } } }
+      responses: { "201": { description: Lead created, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLead" } } } }, "400": { description: Invalid lead }, "409": { description: Duplicate lead } }
+  /admin/acquisition/leads/{leadId}:
+    patch:
+      operationId: updateAcquisitionLead
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters: [{ in: path, name: leadId, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLeadUpdate" } } } }
+      responses: { "200": { description: Updated lead, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLead" } } } }, "404": { description: Lead not found } }
+  /admin/acquisition/leads/{leadId}/stage:
+    patch:
+      operationId: transitionAcquisitionLead
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters: [{ in: path, name: leadId, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionStageInput" } } } }
+      responses: { "200": { description: Transitioned lead, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLead" } } } }, "409": { description: Transition is not allowed } }
+  /admin/acquisition/leads/{leadId}/driver-eligibility:
+    patch:
+      operationId: setAcquisitionDriverEligibility
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters: [{ in: path, name: leadId, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionDriverEligibilityInput" } } } }
+      responses: { "200": { description: Updated driver eligibility, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLead" } } } }, "403": { description: Admin access required }, "404": { description: Lead not found }, "409": { description: Application is not eligible for driver approval } }
+  /admin/acquisition/leads/{leadId}/link:
+    patch:
+      operationId: linkAcquisitionLead
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters: [{ in: path, name: leadId, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLinkInput" } } } }
+      responses: { "200": { description: Linked lead, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionLead" } } } }, "400": { description: Invalid existing profile linkage }, "404": { description: Lead or profile not found } }
+  /admin/acquisition/support:
+    get:
+      operationId: listAcquisitionSupportCases
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      responses: { "200": { description: Support cases, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AcquisitionSupportCase" } } } } } }
+  /admin/acquisition/support/{caseId}:
+    patch:
+      operationId: updateAcquisitionSupportCase
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters: [{ in: path, name: caseId, required: true, schema: { type: string } }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionSupportUpdate" } } } }
+      responses: { "200": { description: Updated support case, content: { application/json: { schema: { $ref: "#/components/schemas/AcquisitionSupportCase" } } } } }
+  /admin/acquisition/templates:
+    get:
+      operationId: listAcquisitionOutreachTemplates
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      responses: { "200": { description: Draft templates, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AcquisitionTemplate" } } } } } }
+  /bootstrap:
+    get:
+      operationId: getBootstrap
+      tags: [marketplace]
+      summary: Get marketplace demo data
+      responses:
+        "200":
+          description: Marketplace data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BootstrapData"
+  /provider/account:
+    get:
+      operationId: getProviderAccount
+      tags: [operations]
+      summary: Get the authenticated provider account
+      description: Returns the provider profile owned by the signed-in Clerk account and the profiles still available to claim.
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Provider account state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProviderAccountState"
+        "401":
+          description: Authentication required
+    post:
+      operationId: claimProviderAccount
+      tags: [operations]
+      summary: Claim a marketplace provider profile
+      description: Links the authenticated Clerk account to one unclaimed development/test provider profile. Production provider access begins through self-onboarding and admin approval.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderClaimInput"
+      responses:
+        "200":
+          description: Provider profile claimed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProviderAccountState"
+        "400":
+          description: Invalid provider profile
+        "401":
+          description: Authentication required
+        "403":
+          description: This account type cannot become a provider
+        "409":
+          description: Account or provider profile is already linked
+  /provider/profile:
+    get:
+      operationId: getProviderProfile
+      tags: [operations]
+      summary: Get the authenticated provider profile
+      description: Returns the self-onboarded profile owned by the authenticated account, or null for a seeded provider connection.
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Provider profile
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/ProviderProfileDetail"
+                  - type: "null"
+        "401":
+          description: Authentication required
+    post:
+      operationId: createProviderProfile
+      tags: [operations]
+      summary: Create a provider profile
+      description: Creates one pending-review provider profile for the authenticated customer-capable account.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderOnboardingInput"
+      responses:
+        "201":
+          description: Provider profile created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProviderProfileDetail"
+        "400":
+          description: Invalid provider onboarding data
+        "401":
+          description: Authentication required
+        "403":
+          description: This account type cannot become a provider
+        "409":
+          description: Account already owns a provider profile
+    patch:
+      operationId: updateProviderProfile
+      tags: [operations]
+      summary: Update the authenticated provider profile
+      description: Updates only the provider profile owned by the authenticated account.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderOnboardingInput"
+      responses:
+        "200":
+          description: Provider profile updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProviderProfileDetail"
+        "400":
+          description: Invalid provider onboarding data
+        "401":
+          description: Authentication required
+        "403":
+          description: This account type cannot manage a provider profile
+        "404":
+          description: Provider profile not found
+  /admin/provider-profiles:
+    get:
+      operationId: listPendingProviderProfiles
+      tags: [admin]
+      summary: List provider profiles awaiting admin review
+      description: Available only to authenticated admin identities. Returns full submitted details for pending provider profiles.
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Pending provider profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProviderProfileDetail"
+        "401":
+          description: Authentication required
+        "404":
+          description: Resource not found or not accessible
+  /driver/rides/eligibility:
+    get:
+      operationId: getRideVehicleEligibility
+      tags: [operations]
+      summary: Get the authenticated driver's ride vehicle eligibility
+      security: [{ clerkSession: [] }]
+      responses:
+        "200":
+          description: Separate Standard and Premium eligibility outputs
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RideVehicleEligibility" }
+        "401": { description: Authentication required }
+        "404": { description: Driver profile not found }
+    put:
+      operationId: submitRideVehicleEligibility
+      tags: [operations]
+      summary: Submit ride vehicle evidence for Standard and Premium review
+      security: [{ clerkSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RideVehicleEligibilityInput" }
+      responses:
+        "200":
+          description: Submitted eligibility
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RideVehicleEligibility" }
+        "400": { description: Invalid vehicle evidence }
+        "401": { description: Authentication required }
+        "404": { description: Driver profile not found }
+  /admin/driver-rides/{driverId}/eligibility:
+    patch:
+      operationId: reviewRideVehicleEligibility
+      tags: [admin]
+      summary: Review a driver's Standard or Premium ride eligibility
+      security: [{ clerkSession: [] }]
+      parameters:
+        - name: driverId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RideVehicleEligibilityDecision" }
+      responses:
+        "200":
+          description: Reviewed eligibility
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RideVehicleEligibility" }
+        "400": { description: Invalid review decision }
+        "401": { description: Authentication required }
+        "404": { description: Eligibility not found or admin access unavailable }
+  /admin/provider-profiles/{providerId}/decision:
+    patch:
+      operationId: reviewProviderProfile
+      tags: [admin]
+      summary: Approve or reject a provider profile
+      description: Available only to authenticated admin identities. Only pending profiles can be decided.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: providerId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProviderProfileDecision"
+      responses:
+        "200":
+          description: Decided provider profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProviderProfileDetail"
+        "400":
+          description: Invalid decision
+        "401":
+          description: Authentication required
+        "404":
+          description: Provider profile not found or not accessible
+        "409":
+          description: Provider profile has already been decided
+  /admin/test-demo/provider-profiles/{providerId}/approve:
+    patch:
+      operationId: approveTestDemoProvider
+      tags: [admin]
+      summary: Approve the allowlisted TEST/DEMO provider
+      description: Admin-only TEST/DEMO path for the server-allowlisted Nabya Test Kitchen profile. It records no claim of genuine external compliance evidence and cannot approve any other provider.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: providerId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestDemoProviderApproval"
+      responses:
+        "200":
+          description: Approved TEST/DEMO provider profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProviderProfileDetail"
+        "400":
+          description: Invalid TEST/DEMO approval confirmation
+        "401":
+          description: Authentication required
+        "404":
+          description: Provider profile not found or not accessible
+        "409":
+          description: Provider is not eligible for TEST/DEMO approval or has already been decided
+  /admin/test-demo/driver-profiles/{driverId}/approve:
+    patch:
+      operationId: approveSandboxTestDriver
+      tags: [admin]
+      summary: Approve an eligible TEST/SANDBOX courier or driver
+      description: Development/test-only admin path for a clearly marked NABYA Test Courier profile. It records no claim of genuine external compliance evidence, remains gated by ownership, acquisition, category, review-stage, and Stripe TEST payout readiness, and is unavailable in production.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: driverId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SandboxTestDriverApproval"
+      responses:
+        "200":
+          description: Approved TEST/SANDBOX courier or driver profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DriverProfileDetail"
+        "400":
+          description: Invalid TEST/SANDBOX approval confirmation
+        "401":
+          description: Authentication required
+        "404":
+          description: TEST/SANDBOX route is unavailable, or profile/admin access was not found
+        "409":
+          description: Profile is not eligible or required ownership, acquisition, category, review-stage, or Stripe TEST payout readiness is incomplete
+  /driver/account:
+    get:
+      operationId: getDriverAccount
+      tags: [operations]
+      summary: Get the authenticated courier account
+      description: Returns the courier profile owned by the signed-in Clerk account and the courier profiles still available to claim.
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Courier account state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DriverAccountState"
+        "401":
+          description: Authentication required
+    post:
+      operationId: claimDriverAccount
+      tags: [operations]
+      summary: Claim a courier profile
+      description: Links the authenticated Clerk account to one unclaimed courier profile.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DriverClaimInput"
+      responses:
+        "200":
+          description: Courier profile claimed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DriverAccountState"
+        "400":
+          description: Invalid courier profile
+        "401":
+          description: Authentication required
+        "403":
+          description: This account type cannot become a courier
+        "409":
+          description: Account or courier profile is already linked
+  /driver/profile:
+    get:
+      operationId: getDriverProfile
+      tags: [operations]
+      summary: Get the authenticated courier or driver profile
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Owned courier or driver profile, when one exists
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/DriverProfileDetail"
+                  - type: "null"
+        "401":
+          description: Authentication required
+    post:
+      operationId: createDriverProfile
+      tags: [operations]
+      summary: Create and own a courier or driver profile
+      description: Creates a pending-review operational profile and atomically links it to the authenticated Clerk account. Requires a linked, admin-approved driver application in an invited onboarding stage. Customer accounts without that approval and provider accounts cannot register.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DriverOnboardingInput"
+      responses:
+        "201":
+          description: Courier or driver profile submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DriverProfileDetail"
+        "400":
+          description: Invalid profile
+        "401":
+          description: Authentication required
+        "403":
+          description: This account type cannot become a courier or driver
+        "409":
+          description: Account already owns an operational profile
+    patch:
+      operationId: updateDriverProfile
+      tags: [operations]
+      summary: Update the authenticated courier or driver profile
+      description: Updates the owned profile and returns it to pending review.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DriverOnboardingInput"
+      responses:
+        "200":
+          description: Updated courier or driver profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DriverProfileDetail"
+        "400":
+          description: Invalid profile
+        "401":
+          description: Authentication required
+        "404":
+          description: Owned profile not found
+  /driver/availability:
+    patch:
+      operationId: updateDriverAvailability
+      tags: [operations]
+      summary: Set the authenticated courier or driver availability
+      description: Updates online availability for an approved owned profile without changing its review status.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DriverAvailabilityInput"
+      responses:
+        "200":
+          description: Updated courier or driver profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DriverProfileDetail"
+        "400":
+          description: Invalid availability
+        "401":
+          description: Authentication required
+        "404":
+          description: Approved owned profile not found
+  /admin/driver-profiles:
+    get:
+      operationId: listPendingDriverProfiles
+      tags: [admin]
+      summary: List courier and driver profiles awaiting review
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Pending courier and driver profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PendingDriverProfileReview"
+        "401":
+          description: Authentication required
+        "404":
+          description: Admin access not available
+  /admin/driver-profiles/{driverId}/decision:
+    patch:
+      operationId: reviewDriverProfile
+      tags: [admin]
+      summary: Approve or reject a courier or driver profile
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: driverId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DriverProfileDecision"
+      responses:
+        "200":
+          description: Reviewed courier or driver profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DriverProfileDetail"
+        "400":
+          description: Invalid decision
+        "401":
+          description: Authentication required
+        "404":
+          description: Profile not found or not accessible
+        "409":
+          description: External verification is missing or the profile was already reviewed
+  /provider/credentials:
+    get:
+      operationId: listProviderCredentials
+      tags: [operations]
+      summary: List the authenticated provider's credential records
+      description: Returns only records owned by the authenticated provider. Credential numbers, policy references, document references, private metadata and admin notes are never returned.
+      security: [{ clerkSession: [] }]
+      responses:
+        "200":
+          description: Owned provider credentials
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/OwnerCredential" } }
+        "401": { description: Authentication required }
+        "404": { description: Owned provider profile not found }
+    post:
+      operationId: submitProviderCredential
+      tags: [operations]
+      summary: Submit a provider credential for review
+      description: Submits Phase 6 evidence for an enrolled provider service. Numbers and references are private evidence fields and are not redisplayed to the owner.
+      security: [{ clerkSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CredentialSubmissionInput" }
+      responses:
+        "201":
+          description: Submitted provider credential
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OwnerCredential" }
+        "400": { description: Invalid credential submission }
+        "401": { description: Authentication required }
+        "403": { description: Provider is not enrolled for the service }
+        "404": { description: Owned provider profile not found }
+        "409": { description: Phase 6 replacement cannot downgrade framework }
+  /provider/credentials/status:
+    get:
+      operationId: getProviderCredentialStatus
+      tags: [operations]
+      summary: Get the authenticated provider's Phase 6 credential status
+      description: Returns applicable requirements only for services enrolled by the authenticated provider.
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: query, name: service, required: false, schema: { $ref: "#/components/schemas/Phase5Service" } }
+        - { in: query, name: jurisdiction, required: false, schema: { type: string, pattern: "^[A-Z]{2,3}$" } }
+      responses:
+        "200":
+          description: Provider credential status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OwnerCredentialStatusResponse" }
+        "401": { description: Authentication required }
+        "403": { description: Provider is not enrolled for the requested service }
+        "404": { description: Owned provider profile not found }
+  /driver/credentials:
+    get:
+      operationId: listDriverCredentials
+      tags: [operations]
+      summary: List the authenticated driver's credential records
+      description: Returns only records owned by the authenticated courier or driver. Credential numbers, policy references, document references, private metadata and admin notes are never returned.
+      security: [{ clerkSession: [] }]
+      responses:
+        "200":
+          description: Owned driver credentials
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/OwnerCredential" } }
+        "401": { description: Authentication required }
+        "404": { description: Owned courier profile not found }
+    post:
+      operationId: submitDriverCredential
+      tags: [operations]
+      summary: Submit a driver credential for review
+      description: Submits Phase 6 evidence for an enrolled driver service. Numbers and references are private evidence fields and are not redisplayed to the owner.
+      security: [{ clerkSession: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CredentialSubmissionInput" }
+      responses:
+        "201":
+          description: Submitted driver credential
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OwnerCredential" }
+        "400": { description: Invalid credential submission }
+        "401": { description: Authentication required }
+        "403": { description: Driver is not enrolled for the service }
+        "404": { description: Owned courier profile not found }
+        "409": { description: Phase 6 replacement cannot downgrade framework }
+  /driver/credentials/status:
+    get:
+      operationId: getDriverCredentialStatus
+      tags: [operations]
+      summary: Get the authenticated driver's Phase 6 credential status
+      description: Returns applicable requirements only for services enrolled by the authenticated driver.
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: query, name: service, required: false, schema: { $ref: "#/components/schemas/Phase5Service" } }
+        - { in: query, name: jurisdiction, required: false, schema: { type: string, pattern: "^[A-Z]{2,3}$" } }
+      responses:
+        "200":
+          description: Driver credential status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OwnerCredentialStatusResponse" }
+        "401": { description: Authentication required }
+        "403": { description: Driver is not enrolled for the requested service }
+        "404": { description: Owned courier profile not found }
+  /admin/credentials:
+    get:
+      operationId: listAdminCredentials
+      tags: [admin]
+      summary: List private marketplace credential records
+      description: Admin-only list of credential records including private references and review metadata. Records are never exposed to other owners.
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: query, name: service, required: false, schema: { $ref: "#/components/schemas/Phase5Service" } }
+        - { in: query, name: subjectType, required: false, schema: { type: string, enum: [provider, courier] } }
+      responses:
+        "200":
+          description: Admin credential records
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/AdminCredential" } }
+        "401": { description: Authentication required }
+        "404": { description: Admin access unavailable }
+  /admin/credentials/{id}:
+    get:
+      operationId: getAdminCredential
+      tags: [admin]
+      summary: Get one private credential record and its audit history
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Credential detail and audit history
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminCredentialDetail" }
+        "401": { description: Authentication required }
+        "404": { description: Credential not found or admin access unavailable }
+  /admin/credentials/{id}/review:
+    patch:
+      operationId: reviewAdminCredential
+      tags: [admin]
+      summary: Review a marketplace credential
+      description: Records an admin decision and private review notes. NABYA records and reviews evidence; it does not certify credentials or imply government endorsement.
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CredentialReviewInput" }
+      responses:
+        "200":
+          description: Reviewed credential
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminCredential" }
+        "400": { description: Invalid review decision }
+        "401": { description: Authentication required }
+        "404": { description: Credential not found or admin access unavailable }
+        "409": { description: Superseded or expired credential cannot be reviewed }
+  /admin/service-readiness-audit:
+    get:
+      operationId: getAdminServiceReadinessAudit
+      tags: [admin]
+      summary: Audit stored provider and courier booking setup across all eight services
+      description: Read-only configuration checks in the active Stripe mode. No external account verification, service activation or launch approval is implied.
+      security: [{ clerkSession: [] }]
+      responses:
+        "200":
+          description: Current service setup and outstanding provider issues
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminServiceReadinessAudit" }
+        "401": { description: Authentication required }
+        "404": { description: Admin access unavailable }
+  /admin/service-readiness:
+    get:
+      operationId: listAdminServiceReadiness
+      tags: [admin]
+      summary: List service readiness controls
+      description: Returns administrative readiness controls. Changing readiness never auto-promotes providers, drivers, or credentials.
+      security: [{ clerkSession: [] }]
+      responses:
+        "200":
+          description: Service readiness controls
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminServiceReadinessResponse" }
+        "401": { description: Authentication required }
+        "404": { description: Admin access unavailable }
+  /admin/service-readiness/{service}:
+    patch:
+      operationId: updateAdminServiceReadiness
+      tags: [admin]
+      summary: Update a service readiness control
+      description: Updates an administrative service readiness record without auto-promoting any credential or profile.
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: service, required: true, schema: { $ref: "#/components/schemas/Phase5Service" } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ServiceReadinessUpdate" }
+      responses:
+        "200":
+          description: Updated service readiness control
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ServiceReadiness" }
+        "400": { description: Invalid service readiness update }
+        "401": { description: Authentication required }
+        "404": { description: Admin access unavailable }
+  /driver/compliance:
+    get:
+      operationId: getWorkerCompliance
+      tags: [operations]
+      summary: Get the authenticated delivery worker's private compliance records
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Worker compliance record bundle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerComplianceBundle"
+        "401":
+          description: Authentication required
+        "404":
+          description: Owned courier profile not found
+  /driver/compliance/profile:
+    put:
+      operationId: updateWorkerComplianceProfile
+      tags: [operations]
+      summary: Record the authenticated delivery worker's vehicle classification
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerComplianceProfileInput"
+      responses:
+        "200":
+          description: Worker compliance profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerComplianceProfile"
+        "400":
+          description: Invalid profile
+        "401":
+          description: Authentication required
+        "404":
+          description: Owned courier profile not found
+  /driver/compliance/insurance:
+    get:
+      operationId: getWorkerInsurance
+      tags: [operations]
+      summary: Get the authenticated courier's private insurance evidence and non-enforcing readiness
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Private insurance evidence bundle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerInsuranceBundle"
+        "401":
+          description: Authentication required
+        "404":
+          description: Owned courier profile not found
+    post:
+      operationId: submitWorkerInsuranceEvidence
+      tags: [operations]
+      summary: Submit or replace personal accident insurance evidence for review
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerInsuranceEvidenceInput"
+      responses:
+        "201":
+          description: Submitted insurance evidence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerInsuranceEvidence"
+        "400":
+          description: Invalid evidence metadata
+        "401":
+          description: Authentication required
+        "404":
+          description: Owned courier profile or replacement evidence not found
+  /driver/compliance/insurance/upload-url:
+    post:
+      operationId: requestWorkerInsuranceUploadUrl
+      tags: [storage]
+      summary: Request a private upload URL for insurance evidence
+      description: Returns a single-use private object path scoped to the authenticated Clerk identity. The file must be PUT directly to the returned signed URL before insurance evidence is submitted.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerInsuranceUploadUrlInput"
+      responses:
+        "200":
+          description: Private upload URL issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerInsuranceUploadUrl"
+        "400":
+          description: Invalid document metadata
+        "401":
+          description: Authentication required
+        "503":
+          description: Private document upload service unavailable
+  /driver/compliance/feedback:
+    post:
+      operationId: createWorkerFeedback
+      tags: [operations]
+      summary: Submit delivery worker feedback or a consultation response
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerFeedbackInput"
+      responses:
+        "201":
+          description: Feedback record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerComplianceRecord"
+        "400":
+          description: Invalid feedback
+        "401":
+          description: Authentication required
+        "404":
+          description: Owned courier profile not found
+  /driver/compliance/disputes:
+    post:
+      operationId: createWorkerComplianceDispute
+      tags: [operations]
+      summary: Open an internal delivery-worker compliance dispute
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerDisputeInput"
+      responses:
+        "201":
+          description: Dispute record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerComplianceRecord"
+        "400":
+          description: Invalid dispute
+        "401":
+          description: Authentication required
+        "404":
+          description: Owned courier profile not found
+  /driver/compliance/notices/{recordId}/acknowledge:
+    post:
+      operationId: acknowledgeWorkerComplianceNotice
+      tags: [operations]
+      summary: Acknowledge receipt of an owned worker information statement or notice
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: recordId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Acknowledged notice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerComplianceRecord"
+        "401":
+          description: Authentication required
+        "404":
+          description: Notice not found
+  /admin/driver-compliance/{driverId}:
+    get:
+      operationId: getAdminWorkerCompliance
+      tags: [admin]
+      summary: Retrieve a delivery worker's compliance bundle
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: driverId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Worker compliance record bundle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerComplianceBundle"
+        "401":
+          description: Authentication required
+        "404":
+          description: Worker not found or admin access unavailable
+  /admin/worker-coverage-scope:
+    get:
+      operationId: getWorkerCoverageScope
+      tags: [admin]
+      summary: Retrieve the approved 2026 delivery-worker coverage scope
+      description: Returns the read-only operational classification record. It does not enable statutory calculations.
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Approved operational coverage scope
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerCoverageScope"
+        "401":
+          description: Authentication required
+        "404":
+          description: Admin access unavailable
+  /admin/driver-compliance/{driverId}/records:
+    post:
+      operationId: createAdminWorkerComplianceRecord
+      tags: [admin]
+      summary: Add a worker notice, consultation or earnings-period record
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: driverId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminWorkerComplianceRecordInput"
+      responses:
+        "201":
+          description: Compliance record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerComplianceRecord"
+        "400":
+          description: Invalid record
+        "401":
+          description: Authentication required
+        "404":
+          description: Worker not found or admin access unavailable
+  /admin/driver-compliance/{driverId}/insurance:
+    get:
+      operationId: getAdminWorkerInsurance
+      tags: [admin]
+      summary: Retrieve a courier's insurance evidence and audit history
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: driverId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Private insurance evidence bundle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerInsuranceBundle"
+        "401":
+          description: Authentication required
+        "404":
+          description: Worker not found or admin access unavailable
+  /admin/driver-compliance/{driverId}/insurance/{evidenceId}/reviews:
+    post:
+      operationId: reviewAdminWorkerInsuranceEvidence
+      tags: [admin]
+      summary: Record an authorised review decision without enabling work restrictions
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: driverId
+          required: true
+          schema: { type: string }
+        - in: path
+          name: evidenceId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerInsuranceReviewInput"
+      responses:
+        "200":
+          description: Reviewed insurance evidence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerInsuranceEvidence"
+        "400":
+          description: Invalid review
+        "401":
+          description: Authentication required
+        "404":
+          description: Evidence not found or admin access unavailable
+        "409":
+          description: Superseded evidence cannot be reviewed
+  /admin/driver-compliance/{driverId}/insurance/{evidenceId}/reminders:
+    post:
+      operationId: recordAdminWorkerInsuranceReminder
+      tags: [admin]
+      summary: Record that an expiry reminder was sent
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: driverId
+          required: true
+          schema: { type: string }
+        - in: path
+          name: evidenceId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerInsuranceReminderInput"
+      responses:
+        "200":
+          description: Insurance evidence with reminder metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WorkerInsuranceEvidence"
+        "400":
+          description: Invalid reminder
+        "401":
+          description: Authentication required
+        "404":
+          description: Evidence not found or admin access unavailable
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [marketplace]
+      summary: List marketplace orders
+      description: Customers see only their own orders. Providers and admins use their scoped views. Couriers receive assigned deliveries plus unassigned, category-eligible offers with sensitive addresses withheld until claim.
+      security:
+        - clerkSession: []
+      parameters:
+        - in: query
+          name: kind
+          schema:
+            type: string
+            enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping]
+        - in: query
+          name: providerId
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: scope
+          schema:
+            type: string
+            enum: [customer, provider, driver]
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+        "401":
+          description: Authentication required
+    post:
+      operationId: createOrder
+      tags: [marketplace]
+      summary: Place a marketplace order
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      responses:
+        "201":
+          description: Order placed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401":
+          description: Authentication required
+  /orders/{id}/status:
+    patch:
+      operationId: updateOrderStatus
+      tags: [operations]
+      summary: Update an order status
+      description: Delivery-capable categories use category-aware provider, pickup, transit, and return transitions. Trades are provider-only.
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StatusUpdate"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "401":
+          description: Authentication required
+        "404":
+          description: Order not found or not accessible
+  /orders/{id}/receipt:
+    get:
+      operationId: getOrderReceipt
+      tags: [marketplace]
+      summary: Get a customer-owned order receipt
+      description: Returns a privacy-limited customer receipt for the authenticated customer who placed the order. This is not a tax invoice.
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Customer receipt
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CustomerReceipt" }
+        "401":
+          description: Authentication required
+        "403":
+          description: Customer access required
+        "409":
+          description: Payment has not reached a receipt-eligible state
+        "404":
+          description: Receipt not found or not owned by the customer
+  /rides:
+    get:
+      operationId: listRides
+      tags: [marketplace]
+      summary: List ride requests
+      description: Customers see only their own ride requests. Operational roles retain their scoped access.
+      security:
+        - clerkSession: []
+      parameters:
+        - in: query
+          name: scope
+          required: false
+          schema:
+            type: string
+            enum: [customer, driver]
+      responses:
+        "200":
+          description: Ride requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ride"
+        "401":
+          description: Authentication required
+    post:
+      operationId: createRide
+      tags: [marketplace]
+      summary: Request a ride
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RideInput"
+      responses:
+        "201":
+          description: Ride requested
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ride"
+        "401":
+          description: Authentication required
+  /rides/{id}/status:
+    patch:
+      operationId: updateRideStatus
+      tags: [operations]
+      summary: Update a ride lifecycle status
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StatusUpdate"
+      responses:
+        "200":
+          description: Updated ride
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ride"
+        "401":
+          description: Authentication required
+        "404":
+          description: Ride not found or not accessible
+  /rides/{id}/receipt:
+    get:
+      operationId: getRideReceipt
+      tags: [marketplace]
+      summary: Get a customer-owned ride receipt
+      description: Returns a privacy-limited customer receipt for the authenticated customer who requested the ride. This is not a tax invoice.
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Customer receipt
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CustomerReceipt" }
+        "401":
+          description: Authentication required
+        "403":
+          description: Customer access required
+        "409":
+          description: Payment has not reached a receipt-eligible state
+        "404":
+          description: Receipt not found or not owned by the customer
+  /location/geocode:
+    post:
+      operationId: geocodeAustralianAddress
+      tags: [marketplace]
+      summary: Geocode an Australian address
+      description: Authenticated Australian geocoding using ranked ArcGIS address candidates with keyless Photon and Nominatim fallbacks. A provider failure is reported as unavailable; coordinates are never guessed.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeocodeInput"
+      responses:
+        "200":
+          description: Australian geocoded location
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoredLocation"
+        "400": { description: Invalid address or non-Australian result }
+        "401": { description: Authentication required }
+        "503": { description: Geocoding service unavailable }
+  /location/search:
+    get:
+      operationId: searchAustralianPlaces
+      tags: [marketplace]
+      summary: Search ranked Australian addresses and places
+      description: Authenticated ArcGIS World Geocoder search constrained to Australia, with keyless Photon and Nominatim fallbacks. Exact street-number, postcode and venue matches rank above streets and localities; users select a canonical result before transaction confirmation.
+      security:
+        - clerkSession: []
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema: { type: string, minLength: 3, maxLength: 240 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 10, default: 6 }
+      responses:
+        "200":
+          description: Ranked Australian place suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlaceSearchResponse"
+        "400": { description: Invalid query }
+        "401": { description: Authentication required }
+        "503": { description: Place-search providers unavailable }
+  /location/reverse-geocode:
+    post:
+      operationId: reverseGeocodeAustralianPoint
+      tags: [marketplace]
+      summary: Reverse geocode an Australian coordinate
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReverseGeocodeInput"
+      responses:
+        "200":
+          description: Australian address
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoredLocation"
+        "400": { description: Coordinate is outside Australia }
+        "401": { description: Authentication required }
+        "503": { description: Reverse geocoding service unavailable }
+  /location/route:
+    post:
+      operationId: calculateAustralianRoute
+      tags: [marketplace]
+      summary: Calculate a safe pre-checkout Australian route and ride quote
+      description: Uses OSRM and returns server-authoritative Standard and Premium service-fare quotes from customer-selected coordinates. No account, transaction, driver, or credential data is exposed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RouteInput"
+      responses:
+        "200":
+          description: Route estimate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RouteEstimate"
+        "400": { description: Coordinates are outside Australia }
+        "503": { description: Routing service unavailable }
+  /tracking/{resourceType}/{resourceId}:
+    get:
+      operationId: getTransactionTracking
+      tags: [operations]
+      summary: Read current tracking for an owned active transaction
+      description: Customers may read only their own transaction; workers may read only an assigned transaction. Precise location is omitted when stale or stopped.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: resourceType
+          in: path
+          required: true
+          schema: { type: string, enum: [order, ride] }
+        - name: resourceId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Current tracking snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackingSnapshot"
+        "401": { description: Authentication required }
+        "403": { description: Transaction is not owned or assigned }
+        "404": { description: Transaction not found or not accessible }
+  /tracking/{resourceType}/{resourceId}/location:
+    post:
+      operationId: updateWorkerLocation
+      tags: [operations]
+      summary: Update the authenticated assigned worker location
+      description: Accepts one current browser/device point only while the assigned job is active. Updates overwrite the prior precise point.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: resourceType
+          in: path
+          required: true
+          schema: { type: string, enum: [order, ride] }
+        - name: resourceId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WorkerLocationInput"
+      responses:
+        "200":
+          description: Updated tracking snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackingSnapshot"
+        "400": { description: Invalid or out-of-jurisdiction location }
+        "401": { description: Authentication required }
+        "403": { description: Worker is not assigned to this transaction }
+        "404": { description: Transaction not found or not accessible }
+    delete:
+      operationId: stopWorkerTracking
+      tags: [operations]
+      summary: Stop tracking and clear the current precise worker position
+      security:
+        - clerkSession: []
+      parameters:
+        - name: resourceType
+          in: path
+          required: true
+          schema: { type: string, enum: [order, ride] }
+        - name: resourceId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Tracking stopped and precise position cleared }
+        "401": { description: Authentication required }
+        "403": { description: Worker is not assigned to this transaction }
+        "404": { description: Transaction not found or not accessible }
+  /tracking/{resourceType}/{resourceId}/navigation:
+    get:
+      operationId: getWorkerNavigation
+      tags: [operations]
+      summary: Get assigned worker navigation destinations
+      description: Returns ordered external navigation links only to the assigned worker, with destinations appropriate to the service and lifecycle state.
+      security:
+        - clerkSession: []
+      parameters:
+        - name: resourceType
+          in: path
+          required: true
+          schema: { type: string, enum: [order, ride] }
+        - name: resourceId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Navigation plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NavigationPlan"
+        "401": { description: Authentication required }
+        "403": { description: Worker assignment required }
+        "404": { description: Transaction not found or not accessible }
+  /requests/{id}/decision:
+    patch:
+      operationId: decideRequest
+      tags: [operations]
+      summary: Accept, reject, or request review for a marketplace request. Providers decide their requests; eligible couriers use accept to atomically claim an unassigned delivery.
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecisionInput"
+      responses:
+        "200":
+          description: Updated request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RequestResult"
+        "401":
+          description: Authentication required
+        "404":
+          description: Request not found or not accessible
+        "409":
+          description: Request is already decided, already claimed, or cannot use the requested category transition
+  /admin/payments/disputes:
+    get:
+      operationId: listAdminPaymentDisputes
+      tags: [admin]
+      summary: Read recorded payment disputes in the active Stripe mode
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+        - in: query
+          name: offset
+          schema: { type: integer, minimum: 0, maximum: 1000000, default: 0 }
+        - in: query
+          name: resourceId
+          description: Exact order or ride reference
+          schema: { type: string, minLength: 1, maxLength: 120 }
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Recorded disputes, newest first with deterministic reference ordering; no Stripe requests or financial writes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/AdminPaymentDispute" }
+        "400": { description: Invalid search or pagination }
+        "401": { description: Authentication required }
+        "404": { description: Admin access required }
+        "503": { description: Queue or active payment mode unavailable }
+  /admin/payments/disputes/{disputeId}:
+    get:
+      operationId: getAdminPaymentDispute
+      tags: [admin]
+      summary: Verify current Stripe dispute status and deadline using reads only
+      parameters:
+        - in: path
+          name: disputeId
+          required: true
+          schema: { type: string, minLength: 1, maxLength: 200 }
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Verified status and deadline, or an explicitly unlinked local record; customer evidence is excluded
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminPaymentDisputeDetail" }
+        "400": { description: Invalid dispute reference }
+        "401": { description: Authentication required }
+        "404": { description: Dispute unavailable to this admin in the active payment mode }
+        "409": { description: Stripe and local payment linkage do not match }
+        "503": { description: Current verified Stripe details unavailable }
+  /admin/payments/orders:
+    get:
+      operationId: listAdminOrderPayments
+      tags: [admin]
+      summary: List order and ride payments and Stripe refund reconciliation
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - in: query
+          name: offset
+          schema: { type: integer, minimum: 0, maximum: 1000000, default: 0 }
+        - in: query
+          name: resourceId
+          description: Exact order or ride reference
+          schema: { type: string, minLength: 1, maxLength: 120 }
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Payment-linked orders and rides, newest first with deterministic reference ordering
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AdminOrderPayment"
+        "401": { description: Authentication required }
+        "404": { description: Admin access required }
+  /admin/payments/orders/{orderId}/refund:
+    post:
+      operationId: refundAdminOrderPayment
+      tags: [admin]
+      summary: Initiate or reconcile an idempotent Stripe order refund
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: orderId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminOrderRefundInput"
+      responses:
+        "200":
+          description: Current Stripe refund and payment state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminOrderRefundResult"
+        "400": { description: Invalid refund request }
+        "401": { description: Authentication required }
+        "404": { description: Order or Admin access not found }
+        "409": { description: Payment requires reconciliation or is not refundable }
+        "503": { description: Stripe outcome or transfer reversal requires reconciliation }
+  /admin/payments/orders/{orderId}/reconcile:
+    post:
+      operationId: reconcileAdminOrderPayment
+      tags: [admin]
+      summary: Recheck actual Stripe refunds and courier reversals without requesting a new refund
+      security:
+        - clerkSession: []
+      parameters:
+        - in: path
+          name: orderId
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Reconciled refund state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminOrderReconciliation"
+        "401": { description: Authentication required }
+        "404": { description: Order or Admin access not found }
+        "409": { description: Payment requires manual reconciliation }
+        "503": { description: Stripe status is unavailable or courier reversal remains uncertain }
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [admin]
+      summary: Get admin dashboard metrics
+      description: Available only to authenticated admin identities.
+      security:
+        - clerkSession: []
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+        "401":
+          description: Authentication required
+        "404":
+          description: Resource not found or not accessible
+  /settings/commission:
+    patch:
+      operationId: updateCommission
+      tags: [admin]
+      summary: Change the NABYA commission percentage
+      description: Available only to authenticated admin identities.
+      security:
+        - clerkSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommissionInput"
+      responses:
+        "200":
+          description: Commission settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommissionSettings"
+        "401":
+          description: Authentication required
+        "404":
+          description: Resource not found or not accessible
+  /ratings/{subjectType}/{subjectId}/{serviceType}:
+    get:
+      operationId: getPublicRatingSummary
+      tags: [marketplace]
+      summary: Get eligible public reviews and aggregate rating
+      parameters:
+        - { in: path, name: subjectType, required: true, schema: { type: string, enum: [provider, driver] } }
+        - { in: path, name: subjectId, required: true, schema: { type: string } }
+        - { in: path, name: serviceType, required: true, schema: { $ref: "#/components/schemas/Phase5Service" } }
+      responses:
+        "200": { description: Public rating summary, content: { application/json: { schema: { $ref: "#/components/schemas/RatingSummary" } } } }
+        "400": { description: Invalid subject or service }
+  /reviews/mine:
+    get:
+      operationId: listMyReviews
+      tags: [marketplace]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Customer-owned reviews, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Review" } } } } }
+        "401": { description: Authentication required }
+  /reviews:
+    post:
+      operationId: createReview
+      tags: [marketplace]
+      summary: Review one genuinely completed owned transaction
+      security: [{ clerkSession: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ReviewInput" } } } }
+      responses:
+        "201": { description: Review created, content: { application/json: { schema: { $ref: "#/components/schemas/Review" } } } }
+        "401": { description: Authentication required }
+        "403": { description: Self-review or customer access denied }
+        "404": { description: Owned transaction not found }
+        "409": { description: "Transaction incomplete, unrelated subject, or duplicate review" }
+  /reviews/{reviewId}/report:
+    post:
+      operationId: reportReview
+      tags: [marketplace]
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: reviewId, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ReviewReportInput" } } } }
+      responses:
+        "201": { description: Review report created, content: { application/json: { schema: { $ref: "#/components/schemas/ReviewReport" } } } }
+        "401": { description: Authentication required }
+        "404": { description: Public review not found }
+        "409": { description: Review already reported by this user }
+  /cases/mine:
+    get:
+      operationId: listMyMarketplaceCases
+      tags: [marketplace]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Customer-owned cases, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/CustomerSupportCase" } } } } }
+        "401": { description: Authentication required }
+  /cases:
+    post:
+      operationId: createMarketplaceCase
+      tags: [marketplace]
+      security: [{ clerkSession: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/SupportCaseInput" } } } }
+      responses:
+        "201": { description: Case created, content: { application/json: { schema: { $ref: "#/components/schemas/CustomerSupportCase" } } } }
+        "400": { description: Invalid case or emergency guidance not acknowledged }
+        "401": { description: Authentication required }
+        "404": { description: Owned transaction not found }
+  /operations/cases:
+    get:
+      operationId: listOperationalMarketplaceCases
+      tags: [operations]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Cases concerning owned fulfilled work, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/OperationalSupportCase" } } } } }
+        "401": { description: Authentication required }
+        "403": { description: Provider or driver ownership required }
+  /operations/cases/{caseId}/respond:
+    post:
+      operationId: respondToMarketplaceCase
+      tags: [operations]
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: caseId, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/OperationalCaseResponseInput" } } } }
+      responses:
+        "201": { description: Response recorded }
+        "401": { description: Authentication required }
+        "404": { description: Authorized case not found }
+  /admin/reviews:
+    get:
+      operationId: listAdminMarketplaceReviews
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Reviews with reports and moderation history, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AdminReview" } } } } }
+        "404": { description: Admin access unavailable }
+  /admin/reviews/{reviewId}/moderation:
+    patch:
+      operationId: moderateMarketplaceReview
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: reviewId, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ReviewModerationInput" } } } }
+      responses:
+        "200": { description: Review moderated with immutable audit event }
+        "404": { description: Review or admin access not found }
+  /admin/cases:
+    get:
+      operationId: listAdminMarketplaceCases
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Full private case records, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AdminSupportCase" } } } } }
+        "404": { description: Admin access unavailable }
+  /admin/cases/{caseId}:
+    patch:
+      operationId: updateAdminMarketplaceCase
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: caseId, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/AdminCaseUpdate" } } } }
+      responses:
+        "200": { description: Case updated with audit event }
+        "404": { description: Case or admin access not found }
+  /admin/fraud-signals:
+    get:
+      operationId: listAdminFraudSignals
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Private advisory signals, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/FraudSignal" } } } } }
+        "404": { description: Admin access unavailable }
+  /admin/fraud-signals/{signalId}:
+    patch:
+      operationId: reviewAdminFraudSignal
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: signalId, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/FraudSignalDecisionInput" } } } }
+      responses:
+        "200": { description: Signal decision recorded }
+        "404": { description: Signal or admin access not found }
+  /admin/restrictions:
+    get:
+      operationId: listAdminServiceRestrictions
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      responses:
+        "200": { description: Service-scoped restriction history, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ServiceRestriction" } } } } }
+        "404": { description: Admin access unavailable }
+    post:
+      operationId: createAdminServiceRestriction
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRestrictionInput" } } } }
+      responses:
+        "201": { description: Restriction applied }
+        "404": { description: Admin access unavailable }
+  /admin/restrictions/{restrictionId}/lift:
+    patch:
+      operationId: liftAdminServiceRestriction
+      tags: [admin]
+      security: [{ clerkSession: [] }]
+      parameters:
+        - { in: path, name: restrictionId, required: true, schema: { type: string } }
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/RestrictionLiftInput" } } } }
+      responses:
+        "200": { description: Restriction lifted without deleting history }
+        "404": { description: Active restriction or admin access not found }
+components:
+  securitySchemes:
+    clerkSession:
+      type: apiKey
+      in: cookie
+      name: __session
+      description: Clerk browser session cookie
+  schemas:
+    ConversionIntentInput:
+      type: object
+      additionalProperties: false
+      required: [name, service, attemptId]
+      properties:
+        name: { type: string, enum: [ProviderRegistrationStarted, ServiceViewed] }
+        service: { type: string, enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping, rides] }
+        attemptId: { type: string, pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$', maxLength: 36 }
+    CompletedSignupSignal:
+      type: object
+      additionalProperties: false
+      required: [signUpId]
+      properties:
+        signUpId: { type: string, minLength: 1, maxLength: 200 }
+    AdminOrderRefund:
+      type: object
+      required: [id, stripeRefundId, amountCents, kind, status, reason, createdAt]
+      properties:
+        id: { type: string }
+        stripeRefundId: { type: ["string", "null"] }
+        amountCents: { type: number }
+        kind: { type: string, enum: [full, partial] }
+        status: { type: string }
+        reason: { type: string }
+        createdAt: { type: string, format: date-time }
+    AdminPaymentDispute:
+      type: object
+      required: [id, paymentId, resourceType, resourceId, status, reason, amountCents, currency, stripeMode, stripeDisputeId, createdAt, resolvedAt]
+      properties:
+        id: { type: string }
+        paymentId: { type: string }
+        resourceType: { type: string, enum: [order, ride] }
+        resourceId: { type: string }
+        status: { type: string, description: Recorded local status; check Stripe for its current status }
+        reason: { type: string }
+        amountCents: { type: integer }
+        currency: { type: string }
+        stripeMode: { type: string, enum: [test, live] }
+        stripeDisputeId: { type: ["string", "null"] }
+        createdAt: { type: string, description: ISO UTC timestamp }
+        resolvedAt: { type: ["string", "null"], description: ISO UTC timestamp when recorded }
+    AdminPaymentDisputeDetail:
+      allOf:
+        - $ref: "#/components/schemas/AdminPaymentDispute"
+        - type: object
+          required: [verification, stripeStatus, dueAt, checkedAt, needsResponse, hasEvidence, overdue]
+          properties:
+            verification: { type: string, enum: [verified, unlinked] }
+            stripeStatus: { type: ["string", "null"] }
+            dueAt: { type: ["string", "null"], description: Verified Stripe response deadline in ISO UTC }
+            checkedAt: { type: ["string", "null"], description: ISO UTC time of current Stripe verification }
+            needsResponse: { type: ["boolean", "null"] }
+            hasEvidence: { type: ["boolean", "null"], description: Whether evidence is present; this does not assert it was submitted }
+            overdue: { type: ["boolean", "null"] }
+    AdminOrderPayment:
+      type: object
+      required: [orderId, kind, providerName, orderStatus, paymentId, paymentIntentId, paymentStatus, amountCents, currency, refundedCents, remainingCents, courierTransferStatus, courierTransferReversalId, refunds]
+      properties:
+        resourceType: { type: string, enum: [order, ride] }
+        stripeMode: { type: string, description: Stored payment mode, not the current checkout mode }
+        financialActionsAllowed: { type: boolean, description: LIVE financial actions remain source-locked }
+        orderId: { type: string }
+        kind: { type: string }
+        providerName: { type: string }
+        orderStatus: { type: string }
+        paymentId: { type: string }
+        paymentIntentId: { type: ["string", "null"] }
+        paymentStatus: { type: string }
+        amountCents: { type: number }
+        currency: { type: string }
+        refundedCents: { type: number }
+        remainingCents: { type: number }
+        courierTransferStatus: { type: ["string", "null"] }
+        courierTransferReversalId: { type: ["string", "null"] }
+        refunds:
+          type: array
+          items:
+            $ref: "#/components/schemas/AdminOrderRefund"
+    AdminOrderRefundInput:
+      type: object
+      required: [reason, idempotencyKey]
+      properties:
+        reason: { type: string, minLength: 1, maxLength: 200 }
+        idempotencyKey: { type: string, minLength: 1, maxLength: 80 }
+        amountCents: { type: number, minimum: 1 }
+    AdminOrderRefundResult:
+      type: object
+      required: [duplicate, refundId, status]
+      properties:
+        duplicate: { type: boolean }
+        refundId: { type: string }
+        status: { type: string }
+        stripeRefundId: { type: ["string", "null"] }
+        paymentStatus: { type: string }
+    AdminOrderReconciliation:
+      type: object
+      required: [refundedCents, status]
+      properties:
+        refundedCents: { type: number }
+        status: { type: string }
+    AcquisitionLead:
+      type: object
+      required: [id, category, stage, source, businessName, driverEligibilityApproved, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        category: { type: string, enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping, rides] }
+        stage: { type: string, enum: [new_lead, ready_to_contact, contacted, replied, interested, application_started, information_submitted, under_review, more_information_required, approved, active, declined, not_interested, rejected, suspended, deactivated] }
+        source: { type: string }
+        businessName: { type: string }
+        contactName: { type: ["string", "null"] }
+        email: { type: ["string", "null"] }
+        phone: { type: ["string", "null"] }
+        website: { type: ["string", "null"] }
+        abn: { type: ["string", "null"] }
+        suburb: { type: ["string", "null"] }
+        city: { type: ["string", "null"] }
+        state: { type: ["string", "null"] }
+        description: { type: ["string", "null"] }
+        notes: { type: ["string", "null"] }
+        lastContactAt: { type: ["string", "null"], format: date-time }
+        nextContactAt: { type: ["string", "null"], format: date-time }
+        linkedClerkUserId: { type: ["string", "null"] }
+        linkedProviderId: { type: ["string", "null"] }
+        linkedDriverId: { type: ["string", "null"] }
+        driverEligibilityApproved: { type: boolean }
+        requestedInformation: { type: array, items: { type: string } }
+        nextStep: { type: ["string", "null"] }
+        pendingLegalConfirmation: { type: boolean }
+        accountCreated: { type: boolean }
+        ownershipLinked: { type: boolean }
+        complianceReviewStatus: { type: ["string", "null"] }
+        stripeSandboxStatus: { type: ["string", "null"] }
+        activationStatus: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    AcquisitionInterestInput:
+      type: object
+      required: [businessName, email, category, independentProviderAcknowledged]
+      properties:
+        businessName: { type: string, minLength: 2, maxLength: 200 }
+        contactName: { type: string, maxLength: 160 }
+        email: { type: string, pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$', maxLength: 320 }
+        phone: { type: string, maxLength: 50 }
+        category: { type: string, enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping, rides] }
+        website: { type: string, maxLength: 500 }
+        abn: { type: string, maxLength: 30 }
+        suburb: { type: string, maxLength: 100 }
+        city: { type: string, maxLength: 100 }
+        state: { type: string, maxLength: 100 }
+        description: { type: string, maxLength: 2000 }
+        independentProviderAcknowledged: { type: boolean, const: true }
+    AcquisitionLeadInput:
+      allOf:
+        - $ref: "#/components/schemas/AcquisitionInterestInput"
+        - type: object
+          required: [source]
+          properties: { source: { type: string, minLength: 2, maxLength: 100 }, notes: { type: string, maxLength: 5000 } }
+    AcquisitionLeadUpdate:
+      type: object
+      properties:
+        businessName: { type: string, minLength: 2, maxLength: 200 }
+        contactName: { type: string, maxLength: 160 }
+        email: { type: string, pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$', maxLength: 320 }
+        phone: { type: string, maxLength: 50 }
+        website: { type: string, maxLength: 500 }
+        notes: { type: string, maxLength: 5000 }
+        lastContactAt: { type: string, format: date-time }
+        nextContactAt: { type: string, format: date-time }
+        requestedInformation: { type: array, items: { type: string, maxLength: 200 }, maxItems: 30 }
+        nextStep: { type: string, maxLength: 2000 }
+        pendingLegalConfirmation: { type: boolean }
+    AcquisitionInterestAcknowledgement:
+      type: object
+      required: [id, stage]
+      properties: { id: { type: string }, stage: { type: string, const: interested } }
+    NewsletterSubscriptionInput:
+      type: object
+      additionalProperties: false
+      required: [email, segment, consent]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        firstName: { type: string, maxLength: 80 }
+        segment: { type: string, enum: [customer_updates, provider_updates, both] }
+        consent: { type: boolean, const: true }
+        utmSource: { type: string, maxLength: 120 }
+        utmCampaign: { type: string, maxLength: 160 }
+        utmMedium: { type: string, maxLength: 120 }
+        website: { type: string, maxLength: 200, description: Honeypot field; must remain empty }
+    NewsletterTokenInput:
+      type: object
+      additionalProperties: false
+      required: [token]
+      properties:
+        token: { type: string, minLength: 32, maxLength: 200 }
+    NewsletterRequestAcknowledgement:
+      type: object
+      required: [status, confirmationEmailSent]
+      properties:
+        status: { type: string, enum: [request_received, confirmed, unsubscribed, invalid_or_expired] }
+        confirmationEmailSent: { type: boolean, const: false }
+        message: { type: string }
+    NewsletterSuppressionInput:
+      type: object
+      additionalProperties: false
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3, maxLength: 400 }
+    NewsletterSubscriber:
+      type: object
+      required: [id, email, segment, status, consentVersion, consentText, source, consentedAt, utmSource, utmCampaign, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        email: { type: string, format: email }
+        firstName: { type: ["string", "null"] }
+        segment: { type: string, enum: [customer_updates, provider_updates, both] }
+        status: { type: string, enum: [pending_confirmation, active, unsubscribed, suppressed] }
+        consentVersion: { type: string }
+        consentText: { type: string }
+        source: { type: string }
+        consentedAt: { type: string, format: date-time }
+        confirmedAt: { type: ["string", "null"], format: date-time }
+        unsubscribedAt: { type: ["string", "null"], format: date-time }
+        suppressedAt: { type: ["string", "null"], format: date-time }
+        suppressionReason: { type: ["string", "null"] }
+        utmSource: { type: ["string", "null"] }
+        utmCampaign: { type: ["string", "null"] }
+        utmMedium: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    NewsletterAdminListResponse:
+      type: object
+      required: [subscribers, total, limit, offset]
+      properties:
+        subscribers:
+          type: array
+          items: { $ref: "#/components/schemas/NewsletterSubscriber" }
+        total: { type: integer }
+        limit: { type: integer }
+        offset: { type: integer }
+    NewsletterEvent:
+      type: object
+      required: [id, subscriberId, eventType, actorType, source, occurredAt]
+      properties:
+        id: { type: string }
+        subscriberId: { type: string }
+        eventType: { type: string, enum: [consent_submitted, consent_renewed, confirmed, unsubscribed, suppressed] }
+        actorType: { type: string, enum: [public, subscriber, admin, system] }
+        actorId: { type: ["string", "null"] }
+        previousStatus: { type: ["string", "null"] }
+        status: { type: ["string", "null"] }
+        source: { type: string }
+        details: { type: ["object", "null"], additionalProperties: true }
+        occurredAt: { type: string, format: date-time }
+    AcquisitionProgress:
+      type: object
+      required: [id, category, stage, requestedInformation, pendingLegalConfirmation, operationalOnboardingAllowed, operationalOnboardingPath, operationalOnboardingState]
+      properties:
+        id: { type: string }
+        category: { type: string }
+        stage: { type: string }
+        requestedInformation: { type: array, items: { type: string } }
+        nextStep: { type: ["string", "null"] }
+        pendingLegalConfirmation: { type: boolean }
+        operationalOnboardingAllowed: { type: boolean }
+        operationalOnboardingPath: { type: ["string", "null"], enum: ["/provider", "/driver", null] }
+        operationalOnboardingState: { type: string, enum: [awaiting_review, ready, linked, ownership_conflict, review_in_progress] }
+    AcquisitionStageInput:
+      type: object
+      required: [stage]
+      properties: { stage: { type: string, enum: [new_lead, ready_to_contact, contacted, replied, interested, application_started, information_submitted, under_review, more_information_required, approved, active, declined, not_interested, rejected, suspended, deactivated] }, note: { type: string, maxLength: 2000 } }
+    AcquisitionDriverEligibilityInput:
+      type: object
+      required: [approved]
+      properties: { approved: { type: boolean } }
+      additionalProperties: false
+    AcquisitionLinkInput:
+      type: object
+      required: [clerkUserId]
+      properties: { clerkUserId: { type: string, minLength: 1 }, providerId: { type: string }, driverId: { type: string } }
+    AcquisitionSupportCase:
+      type: object
+      required: [id, leadId, status, subject, messages, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        leadId: { type: string }
+        status: { type: string, enum: [open, in_progress, resolved] }
+        subject: { type: string }
+        messages: { type: array, items: { type: object, required: [id, body, authorType, createdAt], properties: { id: { type: string }, body: { type: string }, authorType: { type: string }, createdAt: { type: string, format: date-time } } } }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    AcquisitionSupportCaseInput:
+      type: object
+      required: [subject, message]
+      properties: { subject: { type: string, minLength: 2, maxLength: 200 }, message: { type: string, minLength: 1, maxLength: 5000 } }
+    AcquisitionSupportUpdate:
+      type: object
+      properties: { status: { type: string, enum: [open, in_progress, resolved] }, message: { type: string, minLength: 1, maxLength: 5000 } }
+    AcquisitionTemplate:
+      type: object
+      required: [category, kind, subject, body, draftOnly]
+      properties: { category: { type: string }, kind: { type: string, enum: [intro, follow_up, final_follow_up, interested_response] }, subject: { type: string }, body: { type: string }, draftOnly: { type: boolean, const: true } }
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    Service:
+      type: object
+      required: [id, name, description, accent]
+      properties:
+        id:
+          {
+            type: string,
+            enum:
+              [
+                food,
+                pharmacy,
+                grocery,
+                parcel,
+                laundry,
+                trades,
+                shopping,
+                rides,
+              ],
+          }
+        name: { type: string }
+        description: { type: string }
+        accent: { type: string }
+    Restaurant:
+      type: object
+      required:
+        [id, name, rating, deliveryTime, deliveryFee, categories, image, open]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        rating: { type: number }
+        deliveryTime: { type: string }
+        deliveryFee: { type: number }
+        categories: { type: array, items: { type: string } }
+        image: { type: string }
+        open: { type: boolean }
+        paymentSetupReady: { type: boolean, description: Stored Stripe account setup. False marks a preview listing that must not offer Checkout. Other booking requirements remain separate. }
+    MenuItem:
+      type: object
+      required: [id, restaurantId, name, description, category, price, image]
+      properties:
+        id: { type: string }
+        restaurantId: { type: string }
+        name: { type: string }
+        description: { type: string }
+        category: { type: string }
+        price: { type: number }
+        image: { type: string }
+    Pharmacy:
+      type: object
+      required: [id, name, rating, deliveryTime, deliveryFee, categories, open]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        rating: { type: number }
+        deliveryTime: { type: string }
+        deliveryFee: { type: number }
+        categories: { type: array, items: { type: string } }
+        open: { type: boolean }
+        paymentSetupReady: { type: boolean, description: Stored Stripe account setup. False marks a preview listing that must not offer Checkout. Other booking requirements remain separate. }
+    PharmacyProduct:
+      type: object
+      required: [id, pharmacyId, name, description, category, price, otc]
+      properties:
+        id: { type: string }
+        pharmacyId: { type: string }
+        name: { type: string }
+        description: { type: string }
+        category: { type: string }
+        price: { type: number }
+        otc: { type: boolean }
+    Driver:
+      type: object
+      required:
+        [
+          id,
+          firstName,
+          name,
+          rating,
+          vehicle,
+          registration,
+          services,
+          available,
+          eta,
+          lat,
+          lng,
+        ]
+      properties:
+        id: { type: string }
+        firstName: { type: string }
+        name: { type: string }
+        rating: { type: number }
+        vehicle: { type: string }
+        registration: { type: string }
+        services:
+          {
+            type: array,
+            items:
+              {
+                type: string,
+                enum:
+                  [
+                    food,
+                    pharmacy,
+                    grocery,
+                    parcel,
+                    laundry,
+                    trades,
+                    shopping,
+                    rides,
+                  ],
+              },
+          }
+        available: { type: boolean }
+        eta: { type: string }
+        lat: { type: number }
+        lng: { type: number }
+    PublicDriver:
+      type: object
+      required: [id, firstName, rating, vehicle, eta]
+      properties:
+        id: { type: string }
+        firstName: { type: string }
+        rating: { type: number }
+        vehicle: { type: string }
+        eta: { type: string }
+    BootstrapData:
+      type: object
+      required:
+        [
+          services,
+          restaurants,
+          menu,
+          pharmacies,
+          products,
+          marketplaceProviders,
+          marketplaceItems,
+          commission,
+        ]
+      properties:
+        services:
+          { type: array, items: { $ref: "#/components/schemas/Service" } }
+        restaurants:
+          { type: array, items: { $ref: "#/components/schemas/Restaurant" } }
+        menu: { type: array, items: { $ref: "#/components/schemas/MenuItem" } }
+        pharmacies:
+          { type: array, items: { $ref: "#/components/schemas/Pharmacy" } }
+        products:
+          {
+            type: array,
+            items: { $ref: "#/components/schemas/PharmacyProduct" },
+          }
+        marketplaceProviders:
+          {
+            type: array,
+            items: { $ref: "#/components/schemas/MarketplaceProvider" },
+          }
+        marketplaceItems:
+          {
+            type: array,
+            items: { $ref: "#/components/schemas/MarketplaceItem" },
+          }
+        commission: { type: number }
+    ProviderProfile:
+      type: object
+      required: [id, name, kind]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind:
+          {
+            type: string,
+            enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping],
+          }
+    ProviderAccountState:
+      type: object
+      required: [provider, availableProviders]
+      properties:
+        provider:
+          anyOf:
+            - $ref: "#/components/schemas/ProviderProfile"
+            - type: "null"
+        availableProviders:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProviderProfile"
+    ProviderClaimInput:
+      type: object
+      required: [providerId]
+      properties:
+        providerId: { type: string, minLength: 1 }
+    ProviderOnboardingInput:
+      type: object
+      required:
+        [
+          name,
+          kind,
+          serviceArea,
+          contactEmail,
+          contactPhone,
+          isOpen,
+          services,
+          offerings,
+        ]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 120 }
+        kind:
+          {
+            type: string,
+            enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping],
+          }
+        serviceArea: { type: string, minLength: 2, maxLength: 160 }
+        contactEmail: { type: string, minLength: 3, maxLength: 254 }
+        contactPhone: { type: string, minLength: 6, maxLength: 40 }
+        isOpen: { type: boolean }
+        services:
+          {
+            type: array,
+            minItems: 1,
+            maxItems: 12,
+            items: { type: string, minLength: 2, maxLength: 80 },
+          }
+        offerings:
+          {
+            type: array,
+            minItems: 1,
+            maxItems: 25,
+            items: { $ref: "#/components/schemas/ProviderOffering" },
+          }
+        pharmacyComplianceAcknowledged: { type: boolean }
+        professionalCategory:
+          {
+            type: string,
+            enum: [Plumber, Electrician, Cleaner, Handyman, Gardener, Painter],
+          }
+    ProviderOffering:
+      type: object
+      required: [name, price]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100 }
+        description: { type: string, maxLength: 500 }
+        category: { type: string, maxLength: 80 }
+        price: { type: number, minimum: 0, maximum: 100000 }
+    ProviderProfileDetail:
+      allOf:
+        - $ref: "#/components/schemas/ProviderOnboardingInput"
+        - type: object
+          required: [providerId, status, pharmacyComplianceRequired, createdAt, updatedAt]
+          properties:
+            providerId: { type: string }
+            status:
+              { type: string, enum: [pending_review, pending_compliance, active, rejected, suspended] }
+            pharmacyComplianceRequired: { type: boolean }
+            createdAt: { type: string }
+            updatedAt: { type: string }
+    ProviderProfileDecision:
+      type: object
+      required: [decision, reason]
+      properties:
+        decision:
+          { type: string, enum: [approve, reject] }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+        checklist:
+          type: array
+          uniqueItems: true
+          maxItems: 30
+          items: { type: string, minLength: 2, maxLength: 80 }
+        evidenceReferences:
+          type: array
+          maxItems: 30
+          items: { $ref: "#/components/schemas/ComplianceEvidenceReference" }
+        externalRequirementsVerified:
+          {
+            type: boolean,
+            description: Deprecated compatibility field. Approval is gated by the persisted checklist and evidence references.
+          }
+    TestDemoProviderApproval:
+      type: object
+      required: [confirmation, reason]
+      properties:
+        confirmation:
+          {
+            type: string,
+            enum: ["APPROVE TEST/DEMO PROVIDER"],
+            description: Explicit acknowledgement that this path is only for the allowlisted synthetic provider and does not verify external compliance.
+          }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    SandboxTestDriverApproval:
+      type: object
+      required: [confirmation]
+      properties:
+        confirmation:
+          {
+            type: string,
+            enum: ["APPROVE TEST/SANDBOX COURIER"],
+            description: Explicit acknowledgement that this is functional sandbox testing and not genuine external compliance approval.
+          }
+    ComplianceEvidenceReference:
+      type: object
+      required: [check, reference]
+      properties:
+        check: { type: string, minLength: 2, maxLength: 80 }
+        reference: { type: string, minLength: 2, maxLength: 500 }
+        jurisdiction: { type: string, minLength: 2, maxLength: 80 }
+        expiresAt:
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}$'
+    DriverAccountState:
+      type: object
+      required: [driver, profile, availableDrivers]
+      properties:
+        driver:
+          anyOf:
+            - $ref: "#/components/schemas/Driver"
+            - type: "null"
+        profile:
+          anyOf:
+            - $ref: "#/components/schemas/DriverProfileDetail"
+            - type: "null"
+        availableDrivers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Driver"
+    DriverClaimInput:
+      type: object
+      required: [driverId]
+      properties:
+        driverId: { type: string, minLength: 1 }
+    DriverOnboardingInput:
+      type: object
+      required:
+        [
+          name,
+          serviceArea,
+          contactEmail,
+          contactPhone,
+          vehicle,
+          registration,
+          services,
+          available,
+          transportRequirementsAcknowledged,
+        ]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 120 }
+        serviceArea: { type: string, minLength: 2, maxLength: 160 }
+        contactEmail: { type: string, minLength: 3, maxLength: 254 }
+        contactPhone: { type: string, minLength: 6, maxLength: 40 }
+        vehicle: { type: string, minLength: 2, maxLength: 120 }
+        registration: { type: string, minLength: 2, maxLength: 40 }
+        services:
+          type: array
+          minItems: 1
+          maxItems: 7
+          uniqueItems: true
+          items:
+            type: string
+            enum: [food, pharmacy, grocery, parcel, laundry, shopping, rides]
+        available: { type: boolean }
+        transportRequirementsAcknowledged: { type: boolean }
+    DriverProfileDetail:
+      allOf:
+        - $ref: "#/components/schemas/DriverOnboardingInput"
+        - type: object
+          required: [driverId, status, createdAt, updatedAt]
+          properties:
+            driverId: { type: string }
+            status:
+              { type: string, enum: [pending_review, active, rejected, suspended] }
+            createdAt: { type: string }
+            updatedAt: { type: string }
+    PendingDriverProfileReview:
+      allOf:
+        - $ref: "#/components/schemas/DriverProfileDetail"
+        - type: object
+          required: [approvalReady, rejectionReady, approvalBlockers, sandboxTestApprovalEligible]
+          properties:
+            approvalReady: { type: boolean }
+            rejectionReady: { type: boolean }
+            sandboxTestApprovalEligible:
+              {
+                type: boolean,
+                description: Server-derived flag indicating that the profile is clearly marked and the development/test-only sandbox approval route may be offered.
+              }
+            approvalBlockers:
+              type: array
+              uniqueItems: true
+              items:
+                type: string
+                enum:
+                  [
+                    ownership_missing,
+                    ownership_suspended,
+                    acquisition_link_missing,
+                    acquisition_owner_mismatch,
+                    acquisition_category_service_mismatch,
+                    acquisition_stage_not_under_review,
+                    payout_not_ready,
+                  ]
+    DriverProfileDecision:
+      type: object
+      required: [decision, reason]
+      properties:
+        decision: { type: string, enum: [approve, reject] }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+        checklist:
+          type: array
+          uniqueItems: true
+          maxItems: 30
+          items: { type: string, minLength: 2, maxLength: 80 }
+        evidenceReferences:
+          type: array
+          maxItems: 30
+          items: { $ref: "#/components/schemas/ComplianceEvidenceReference" }
+        externalRequirementsVerified:
+          {
+            type: boolean,
+            description: Deprecated compatibility field. Approval is gated by the persisted checklist and evidence references.
+          }
+    DriverAvailabilityInput:
+      type: object
+      required: [available]
+      properties:
+        available: { type: boolean }
+    WorkerComplianceProfileInput:
+      type: object
+      required: [vehicleClass]
+      properties:
+        vehicleClass:
+          type: string
+          enum:
+            [
+              not_recorded,
+              no_vehicle_or_pedal_bicycle,
+              electric_bicycle_or_scooter,
+              combustion_motorcycle_or_scooter,
+              motor_vehicle_up_to_one_tonne,
+              over_one_tonne_or_other,
+            ]
+        carryingCapacityTonnes:
+          type: ["number", "null"]
+          minimum: 0
+          maximum: 100
+    WorkerComplianceProfile:
+      allOf:
+        - $ref: "#/components/schemas/WorkerComplianceProfileInput"
+        - type: object
+          required:
+            [
+              driverId,
+              vehicleClassVerificationStatus,
+              ctpVerificationStatus,
+              personalAccidentCoverageStatus,
+              retainedUntil,
+              createdAt,
+              updatedAt,
+            ]
+          properties:
+            driverId: { type: string }
+            vehicleClassVerificationStatus:
+              {
+                type: string,
+                enum: [not_verified, pending_review, verified, rejected],
+              }
+            ctpVerificationStatus:
+              {
+                type: string,
+                enum: [not_verified, pending_review, verified, rejected, expired],
+              }
+            ctpVerifiedAt: { type: ["string", "null"] }
+            personalAccidentCoverageStatus:
+              {
+                type: string,
+                enum: [not_confirmed, pending_review, confirmed, not_applicable],
+              }
+            retainedUntil: { type: string }
+            createdAt: { type: string }
+            updatedAt: { type: string }
+    DeliveryEngagementRecord:
+      type: object
+      required:
+        [
+          id,
+          driverId,
+          orderId,
+          category,
+          status,
+          offeredAt,
+          acceptedAt,
+          nonEngagedMinutes,
+          estimatedMinimumFee,
+          offerSnapshot,
+          vehicleClassSnapshot,
+          retainedUntil,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string }
+        driverId: { type: string }
+        orderId: { type: string }
+        category: { type: string, enum: [food, pharmacy, grocery, parcel, laundry, shopping] }
+        status: { type: string }
+        offeredAt: { type: string }
+        acceptedAt: { type: string }
+        startedAt: { type: ["string", "null"] }
+        completedAt: { type: ["string", "null"] }
+        engagedMinutes: { type: ["number", "null"], multipleOf: 1 }
+        nonEngagedMinutes: { type: number, multipleOf: 1 }
+        estimatedMinimumFee: { type: ["number", "null"] }
+        estimatedDurationMinutes: { type: ["number", "null"], multipleOf: 1 }
+        offerSnapshot: { type: object, additionalProperties: true }
+        vehicleClassSnapshot: { type: string }
+        retainedUntil: { type: string }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+    WorkerEarningsPeriod:
+      type: object
+      required:
+        [
+          id,
+          driverId,
+          periodStart,
+          periodEnd,
+          grossAmount,
+          netAmount,
+          deductionsAmount,
+          engagedMinutes,
+          topUpStatus,
+          calculationStatus,
+          retainedUntil,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string }
+        driverId: { type: string }
+        periodStart: { type: string }
+        periodEnd: { type: string }
+        grossAmount: { type: number }
+        netAmount: { type: number }
+        deductionsAmount: { type: number }
+        engagedMinutes: { type: number, multipleOf: 1 }
+        applicableRate: { type: ["number", "null"] }
+        earningsFloorAmount: { type: ["number", "null"] }
+        topUpAmount: { type: ["number", "null"] }
+        topUpStatus: { type: string, enum: [not_calculated, pending_review, recorded, paid] }
+        calculationStatus: { type: string, enum: [record_only, externally_confirmed] }
+        retainedUntil: { type: string }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+    WorkerComplianceRecord:
+      type: object
+      required:
+        [
+          id,
+          driverId,
+          recordType,
+          status,
+          title,
+          details,
+          source,
+          retainedUntil,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string }
+        driverId: { type: string }
+        recordType:
+          {
+            type: string,
+            enum: [information_statement, insurance_verification, significant_change, consultation, feedback, dispute, export_request],
+          }
+        status: { type: string }
+        title: { type: string }
+        details: { type: object, additionalProperties: true }
+        source: { type: string, enum: [worker, admin, system] }
+        deliveredByEmailAt: { type: ["string", "null"] }
+        deliveredInAppAt: { type: ["string", "null"] }
+        acknowledgedAt: { type: ["string", "null"] }
+        resolvedAt: { type: ["string", "null"] }
+        retainedUntil: { type: string }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+    WorkerFeedbackInput:
+      type: object
+      required: [title, message]
+      properties:
+        title: { type: string, minLength: 3, maxLength: 160 }
+        message: { type: string, minLength: 3, maxLength: 5000 }
+        consultationRecordId: { type: string, maxLength: 160 }
+    WorkerDisputeInput:
+      type: object
+      required: [title, message]
+      properties:
+        title: { type: string, minLength: 3, maxLength: 160 }
+        message: { type: string, minLength: 3, maxLength: 5000 }
+        relatedOrderId: { type: string, maxLength: 160 }
+    AdminWorkerComplianceRecordInput:
+      type: object
+      required: [recordType, title, status, details]
+      properties:
+        recordType:
+          {
+            type: string,
+            enum: [information_statement, significant_change, consultation],
+          }
+        title: { type: string, minLength: 3, maxLength: 160 }
+        status: { type: string, minLength: 2, maxLength: 80 }
+        details: { type: object, additionalProperties: true }
+        deliveredByEmail: { type: boolean }
+        deliveredInApp: { type: boolean }
+    WorkerInsuranceEvidence:
+      type: object
+      required:
+        [
+          id,
+          driverId,
+          coverageType,
+          providerName,
+          policyReference,
+          coverageStartDate,
+          coverageExpiryDate,
+          documentReference,
+          documentName,
+          documentContentType,
+          status,
+          effectiveStatus,
+          submittedAt,
+          retainedUntil,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string }
+        driverId: { type: string }
+        coverageType: { type: string, enum: [personal_accident] }
+        providerName: { type: string }
+        policyReference: { type: string }
+        coverageStartDate: { type: string, format: date }
+        coverageExpiryDate: { type: string, format: date }
+        documentReference: { type: string }
+        documentName: { type: string }
+        documentContentType: { type: string }
+        documentSizeBytes: { type: ["number", "null"], multipleOf: 1 }
+        documentChecksum: { type: ["string", "null"] }
+        status:
+          {
+            type: string,
+            enum: [submitted, under_review, verified, rejected, expired, superseded, unable_to_verify],
+          }
+        effectiveStatus:
+          {
+            type: string,
+            enum: [submitted, under_review, verified, rejected, expired, superseded, unable_to_verify],
+          }
+        submittedAt: { type: string }
+        verifiedAt: { type: ["string", "null"] }
+        verifiedByUserId: { type: ["string", "null"] }
+        verificationNotes: { type: ["string", "null"] }
+        rejectionReason: { type: ["string", "null"] }
+        supersedesEvidenceId: { type: ["string", "null"] }
+        supersededAt: { type: ["string", "null"] }
+        expiryReminder30DueAt: { type: ["string", "null"] }
+        expiryReminder30SentAt: { type: ["string", "null"] }
+        expiryReminder7DueAt: { type: ["string", "null"] }
+        expiryReminder7SentAt: { type: ["string", "null"] }
+        retainedUntil: { type: string }
+        createdAt: { type: string }
+        updatedAt: { type: string }
+    WorkerInsuranceAuditEvent:
+      type: object
+      required:
+        [id, evidenceId, driverId, eventType, toStatus, actorUserId, snapshot, occurredAt, retainedUntil]
+      properties:
+        id: { type: string }
+        evidenceId: { type: string }
+        driverId: { type: string }
+        eventType: { type: string, enum: [submitted, reviewed, superseded, reminder_sent] }
+        fromStatus: { type: ["string", "null"] }
+        toStatus: { type: string }
+        actorUserId: { type: string }
+        notes: { type: ["string", "null"] }
+        snapshot: { type: object, additionalProperties: true }
+        occurredAt: { type: string }
+        retainedUntil: { type: string }
+    WorkerInsuranceCategoryReadiness:
+      type: object
+      required: [category, treatment, readiness, enforcementEnabled, reason]
+      properties:
+        category:
+          {
+            type: string,
+            enum: [food, grocery, pharmacy, parcel, laundry, shopping],
+          }
+        treatment:
+          {
+            type: string,
+            enum: [potentially_covered, conditional_or_mixed],
+          }
+        readiness:
+          {
+            type: string,
+            enum: [ready_on_evidence, missing, pending_review, rejected, expired, unable_to_verify, not_assessed],
+          }
+        enforcementEnabled: { type: boolean, enum: [false] }
+        reason: { type: string }
+        evidenceId: { type: ["string", "null"] }
+    WorkerInsuranceBundle:
+      type: object
+      required: [driverId, evidence, auditEvents, categoryReadiness, enforcementEnabled, generatedAt]
+      properties:
+        driverId: { type: string }
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkerInsuranceEvidence"
+        auditEvents:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkerInsuranceAuditEvent"
+        categoryReadiness:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkerInsuranceCategoryReadiness"
+        enforcementEnabled: { type: boolean, enum: [false] }
+        generatedAt: { type: string }
+    WorkerInsuranceEvidenceInput:
+      type: object
+      required:
+        [providerName, policyReference, coverageStartDate, coverageExpiryDate, documentReference, documentName, documentContentType, documentSizeBytes]
+      properties:
+        providerName: { type: string, minLength: 2, maxLength: 200 }
+        policyReference: { type: string, minLength: 2, maxLength: 200 }
+        coverageStartDate: { type: string, format: date }
+        coverageExpiryDate: { type: string, format: date }
+        documentReference: { type: string, minLength: 3, maxLength: 1000 }
+        documentName: { type: string, minLength: 1, maxLength: 255 }
+        documentContentType: { type: string, minLength: 3, maxLength: 120 }
+        documentSizeBytes: { type: number, multipleOf: 1, minimum: 0 }
+        documentChecksum: { type: string, minLength: 8, maxLength: 256 }
+        replacesEvidenceId: { type: string, minLength: 1, maxLength: 200 }
+    WorkerInsuranceUploadUrlInput:
+      type: object
+      required: [documentName, documentContentType, documentSizeBytes]
+      properties:
+        documentName: { type: string, minLength: 1, maxLength: 255 }
+        documentContentType: { type: string, minLength: 3, maxLength: 120 }
+        documentSizeBytes: { type: number, multipleOf: 1, minimum: 0 }
+    WorkerInsuranceUploadUrl:
+      type: object
+      required: [objectPath, uploadURL, documentName, documentContentType, documentSizeBytes]
+      properties:
+        objectPath: { type: string }
+        uploadURL: { type: string }
+        documentName: { type: string }
+        documentContentType: { type: string }
+        documentSizeBytes: { type: number, multipleOf: 1 }
+    WorkerInsuranceReviewInput:
+      type: object
+      required: [status, notes]
+      properties:
+        status:
+          {
+            type: string,
+            enum: [under_review, verified, rejected, unable_to_verify],
+          }
+        notes: { type: string, minLength: 3, maxLength: 5000 }
+        rejectionReason: { type: string, minLength: 3, maxLength: 1000 }
+    WorkerInsuranceReminderInput:
+      type: object
+      required: [reminderType, notes]
+      properties:
+        reminderType: { type: string, enum: [expiry_30_day, expiry_7_day] }
+        notes: { type: string, minLength: 3, maxLength: 1000 }
+    WorkerComplianceBundle:
+      type: object
+      required: [driverId, profile, engagements, earningsPeriods, records, generatedAt]
+      properties:
+        driverId: { type: string }
+        profile:
+          anyOf:
+            - $ref: "#/components/schemas/WorkerComplianceProfile"
+            - type: "null"
+        engagements:
+          type: array
+          items:
+            $ref: "#/components/schemas/DeliveryEngagementRecord"
+        earningsPeriods:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkerEarningsPeriod"
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkerComplianceRecord"
+        generatedAt: { type: string }
+    WorkerCoverageScope:
+      type: object
+      required:
+        [
+          scopeId,
+          status,
+          orderName,
+          effectiveFrom,
+          recordedAt,
+          operatorFinding,
+          employeeLikeWorkerTest,
+          categoryTreatment,
+          mixedEarningsPeriodPolicy,
+          calculationGate,
+          sources,
+        ]
+      properties:
+        scopeId: { type: string }
+        status: { type: string, enum: [approved_for_operational_classification] }
+        orderName: { type: string }
+        effectiveFrom: { type: string }
+        recordedAt: { type: string }
+        operatorFinding:
+          type: object
+          required: [isDigitalLabourPlatformOperator, rationale, operationalConsequence]
+          properties:
+            isDigitalLabourPlatformOperator: { type: boolean }
+            rationale: { type: string }
+            operationalConsequence: { type: string }
+        employeeLikeWorkerTest:
+          type: object
+          required: [description, gatewayRequirements, qualifyingFactors, minimumQualifyingFactors]
+          properties:
+            description: { type: string }
+            gatewayRequirements: { type: array, items: { type: string } }
+            qualifyingFactors: { type: array, items: { type: string } }
+            minimumQualifyingFactors: { type: number, multipleOf: 1 }
+        categoryTreatment:
+          type: array
+          items:
+            type: object
+            required: [category, status, rule]
+            properties:
+              category: { type: string, enum: [food, grocery, pharmacy, parcel, laundry, shopping] }
+              status: { type: string }
+              rule: { type: string }
+        mixedEarningsPeriodPolicy:
+          type: object
+          required: [rule, recording, ambiguity]
+          properties:
+            rule: { type: string }
+            recording: { type: string }
+            ambiguity: { type: string }
+        calculationGate:
+          type: object
+          required: [statutoryCalculationsEnabled, reason]
+          properties:
+            statutoryCalculationsEnabled: { type: boolean }
+            reason: { type: string }
+        sources:
+          type: array
+          items:
+            type: object
+            required: [title, url, accessedOn]
+            properties:
+              title: { type: string }
+              url: { type: string }
+              accessedOn: { type: string }
+    MarketplaceProvider:
+      type: object
+      required:
+        [
+          id,
+          name,
+          kind,
+          rating,
+          eta,
+          deliveryFee,
+          categories,
+          services,
+          open,
+          independent,
+        ]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind:
+          { type: string, enum: [grocery, parcel, laundry, trades, shopping] }
+        rating: { type: number }
+        eta: { type: string }
+        deliveryFee: { type: number }
+        categories: { type: array, items: { type: string } }
+        services: { type: array, items: { type: string } }
+        open: { type: boolean }
+        independent: { type: boolean }
+        bookingAvailable: { type: boolean, description: Laundry booking availability for the current approved service area. Address eligibility is checked on submission. }
+        paymentSetupReady: { type: boolean, description: Stored Stripe account setup. False marks a preview listing that must not offer Checkout. Other booking requirements remain separate. }
+    MarketplaceItem:
+      type: object
+      required: [id, providerId, kind, name, description, category, price]
+      properties:
+        id: { type: string }
+        providerId: { type: string }
+        kind: { type: string, enum: [grocery, parcel, laundry, trades, shopping] }
+        name: { type: string }
+        description: { type: string }
+        category: { type: string }
+        price: { type: number }
+    OrderItem:
+      type: object
+      required: [id, name, quantity, price]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        quantity: { type: number }
+        price: { type: number }
+    CustomerReceipt:
+      type: object
+      description: Privacy-limited customer receipt, not a tax invoice.
+      required: [documentType, intermediary, suppliedBy, transaction, pricing, payment]
+      properties:
+        documentType: { type: string, enum: ["Customer receipt"] }
+        intermediary:
+          type: object
+          required: [name, role, abn, email]
+          properties:
+            name: { type: string, example: NABYA }
+            role: { type: string, example: Marketplace Intermediary }
+            abn: { type: string, example: "93 260 866 105" }
+            email: { type: string, example: nabyaaustralia@gmail.com }
+        suppliedBy:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string }
+            abn: { type: string, description: Reserved for a future explicitly verified supplier source; not currently returned }
+        deliveryDriver:
+          type: object
+          properties:
+            name: { type: string }
+        transaction:
+          type: object
+          required: [reference, date, service, description]
+          properties:
+            reference: { type: string }
+            date: { type: string, format: date-time, description: Authoritative payment attempt update timestamp }
+            service: { type: string }
+            description: { type: string }
+        pricing:
+          type: object
+          required: [currency, serviceTotal, customerFee, total]
+          properties:
+            currency: { type: string, description: Normalized payment-attempt currency }
+            subtotal: { type: number }
+            deliveryFee: { type: number }
+            fare: { type: number }
+            serviceTotal: { type: number, description: Supplier service amount before the NABYA customer platform fee }
+            customerFee: { type: number, description: NABYA customer platform fee; not GST }
+            total: { type: number }
+            originalTotalPaid: { type: number, description: Original amount paid from the authoritative payment attempt }
+            refundedAmount: { type: number, description: Succeeded refund amount when present }
+            netPaid: { type: number, description: Original paid amount less succeeded refunds when present }
+        payment:
+          type: object
+          required: [status]
+          properties:
+            status: { type: string }
+            disputedAmount: { type: number, description: Disputed amount when a dispute record is available }
+            disputeStatus: { type: string, description: Dispute status when a dispute record is available }
+    GeoPoint:
+      type: object
+      required: [latitude, longitude, jurisdictionCode]
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+        jurisdictionCode: { type: string, enum: [NSW, VIC, QLD, WA, SA, TAS, ACT, NT] }
+    StoredLocation:
+      type: object
+      required: [address, latitude, longitude, jurisdictionCode, source]
+      properties:
+        address: { type: string }
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+        jurisdictionCode: { type: string, enum: [NSW, VIC, QLD, WA, SA, TAS, ACT, NT] }
+        source: { type: string, enum: [manual, device, geocoded] }
+    PlaceSuggestion:
+      allOf:
+        - $ref: "#/components/schemas/StoredLocation"
+        - type: object
+          required: [provider, confidence, matchType]
+          properties:
+            provider: { type: string, enum: [arcgis, photon, nominatim] }
+            confidence: { type: string, enum: [high, medium, low] }
+            matchType:
+              type: string
+              enum: [building, street_address, interpolation, venue, street, locality]
+    PlaceSearchResponse:
+      type: object
+      required: [query, suggestions]
+      properties:
+        query: { type: string }
+        suggestions:
+          type: array
+          items: { $ref: "#/components/schemas/PlaceSuggestion" }
+    StoredTransactionLocation:
+      type: object
+      required: [locationType, address, latitude, longitude, jurisdictionCode, source]
+      properties:
+        locationType: { type: string }
+        address: { type: string }
+        latitude: { type: ["number", "null"], minimum: -90, maximum: 90 }
+        longitude: { type: ["number", "null"], minimum: -180, maximum: 180 }
+        jurisdictionCode:
+          type: ["string", "null"]
+          enum: [NSW, VIC, QLD, WA, SA, TAS, ACT, NT, null]
+        source: { type: string, enum: [manual, device, geocoded] }
+    TransactionLocationInput:
+      type: object
+      required: [locationType, address]
+      properties:
+        locationType:
+          type: string
+          enum: [provider_pickup, customer_delivery, sender_pickup, recipient_delivery, customer_pickup, provider_return, service_location, passenger_pickup, ride_destination]
+        address: { type: string, minLength: 1 }
+        latitude: { type: ["number", "null"], minimum: -90, maximum: 90 }
+        longitude: { type: ["number", "null"], minimum: -180, maximum: 180 }
+        jurisdictionCode: { type: ["string", "null"], enum: [NSW, VIC, QLD, WA, SA, TAS, ACT, NT, null] }
+        source: { type: string, enum: [manual, device, geocoded], default: manual }
+    GeocodeInput:
+      type: object
+      required: [address]
+      properties:
+        address: { type: string, minLength: 1 }
+    ReverseGeocodeInput:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+    RouteInput:
+      type: object
+      required: [from, to]
+      properties:
+        from: { $ref: "#/components/schemas/GeoPoint" }
+        to: { $ref: "#/components/schemas/GeoPoint" }
+    RouteEstimate:
+      type: object
+      required: [provider, distanceMeters, durationSeconds, geometry, standardFare, premiumFare, premiumMultiplier, premiumAvailable, premiumUnavailableReason]
+      properties:
+        provider: { type: string, enum: [osrm] }
+        distanceMeters: { type: number, minimum: 0 }
+        durationSeconds: { type: number, minimum: 0 }
+        geometry:
+          oneOf:
+            - type: object
+              required: [type, coordinates]
+              properties:
+                type: { type: string, enum: [LineString] }
+                coordinates:
+                  type: array
+                  items:
+                    type: array
+                    minItems: 2
+                    maxItems: 2
+                    items: { type: number }
+            - type: "null"
+        standardFare: { type: number, minimum: 0 }
+        premiumFare: { type: ["number", "null"], minimum: 0 }
+        premiumMultiplier: { type: ["number", "null"], minimum: 1 }
+        premiumAvailable: { type: boolean }
+        premiumUnavailableReason: { type: ["string", "null"] }
+    TrackingSnapshot:
+      type: object
+      required: [resourceType, resourceId, state, availability, recordedAt, expiresAt, stoppedAt]
+      properties:
+        resourceType: { type: string, enum: [order, ride] }
+        resourceId: { type: string }
+        state:
+          type: string
+          enum: [not_tracking, approaching_pickup, at_pickup, in_transit, approaching_destination, completed, cancelled]
+        availability: { type: string, enum: [current, stale, unavailable] }
+        position:
+          oneOf:
+            - $ref: "#/components/schemas/GeoPoint"
+            - type: "null"
+        accuracyMeters: { type: ["number", "null"], minimum: 0 }
+        recordedAt: { type: ["string", "null"], format: date-time }
+        expiresAt: { type: ["string", "null"], format: date-time }
+        stoppedAt: { type: ["string", "null"], format: date-time }
+    WorkerLocationInput:
+      type: object
+      required: [latitude, longitude, state]
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+        accuracyMeters: { type: number, minimum: 0 }
+        state:
+          type: string
+          enum: [approaching_pickup, at_pickup, in_transit, approaching_destination]
+    NavigationLeg:
+      type: object
+      required: [locationType, address, googleMapsUrl, appleMapsUrl]
+      properties:
+        locationType: { type: string }
+        address: { type: string }
+        position:
+          oneOf:
+            - $ref: "#/components/schemas/GeoPoint"
+            - type: "null"
+        googleMapsUrl: { type: string }
+        appleMapsUrl: { type: string }
+    NavigationPlan:
+      type: object
+      required: [resourceType, resourceId, legs]
+      properties:
+        resourceType: { type: string, enum: [order, ride] }
+        resourceId: { type: string }
+        legs:
+          type: array
+          items: { $ref: "#/components/schemas/NavigationLeg" }
+    RideVehicleEligibilityInput:
+      type: object
+      required: [jurisdictionCode, vehicleYear, doors, seats, registrationStatus, ctpStatus, roadworthinessStatus, rideshareInsuranceStatus, seatbeltsWorking, windowsWorking, climateControlWorking, safeConditionAttested, cleanInteriorAttested, bodySuitableAttested, premiumApprovedVehicle, premiumExcellentPresentation, premiumInterior, premiumClimateControl]
+      properties:
+        jurisdictionCode: { type: string, enum: [NSW, VIC, QLD, WA, SA, TAS, ACT, NT] }
+        vehicleYear: { type: number, minimum: 1900 }
+        doors: { type: number, minimum: 0 }
+        seats: { type: number, minimum: 1 }
+        registrationStatus: { type: string }
+        ctpStatus: { type: string }
+        roadworthinessStatus: { type: string }
+        rideshareInsuranceStatus: { type: string }
+        seatbeltsWorking: { type: boolean }
+        windowsWorking: { type: boolean }
+        climateControlWorking: { type: boolean }
+        safeConditionAttested: { type: boolean }
+        cleanInteriorAttested: { type: boolean }
+        bodySuitableAttested: { type: boolean }
+        premiumApprovedVehicle: { type: boolean }
+        premiumExcellentPresentation: { type: boolean }
+        premiumInterior: { type: boolean }
+        premiumClimateControl: { type: boolean }
+    RideVehicleEligibilityDecision:
+      type: object
+      required: [tier, decision]
+      properties:
+        tier: { type: string, enum: [standard, premium] }
+        decision: { type: string, enum: [approved, rejected] }
+    RideVehicleEligibility:
+      type: object
+      required: [driverId, jurisdictionCode, standard, premium, submittedAt, reviewedAt]
+      properties:
+        driverId: { type: string }
+        jurisdictionCode: { type: string, enum: [NSW, VIC, QLD, WA, SA, TAS, ACT, NT] }
+        standard:
+          type: object
+          required: [eligible, reviewStatus, reasons, maxVehicleAgeYears]
+          properties:
+            eligible: { type: boolean }
+            reviewStatus: { type: string, enum: [not_submitted, pending_review, approved, rejected] }
+            reasons: { type: array, items: { type: string } }
+            maxVehicleAgeYears: { type: number }
+        premium:
+          type: object
+          required: [eligible, reviewStatus, reasons, maxVehicleAgeYears]
+          properties:
+            eligible: { type: boolean }
+            reviewStatus: { type: string, enum: [not_submitted, pending_review, approved, rejected] }
+            reasons: { type: array, items: { type: string } }
+            maxVehicleAgeYears: { type: number }
+        submittedAt: { type: ["string", "null"], format: date-time }
+        reviewedAt: { type: ["string", "null"], format: date-time }
+    Order:
+      type: object
+      required:
+        [
+          id,
+          kind,
+          providerId,
+          providerName,
+          items,
+          address,
+          subtotal,
+          deliveryFee,
+          total,
+          status,
+          createdAt,
+          driver,
+        ]
+      properties:
+        id: { type: string }
+        kind:
+          {
+            type: string,
+            enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping],
+          }
+        providerId: { type: string }
+        customerId: { type: string, description: Admin-only authenticated customer owner }
+        providerName: { type: string }
+        items:
+          { type: array, items: { $ref: "#/components/schemas/OrderItem" } }
+        address: { type: string }
+        pickupAddress: { type: string }
+        deliveryAddress: { type: string }
+        locations:
+          type: array
+          items: { $ref: "#/components/schemas/StoredTransactionLocation" }
+        trackingAvailability: { type: string, enum: [current, stale, unavailable] }
+        description: { type: string }
+        parcelSize: { type: string }
+        tradeCategory:
+          {
+            type: string,
+            enum: [Plumber, Electrician, Cleaner, Handyman, Gardener, Painter],
+          }
+        subtotal: { type: number }
+        deliveryFee: { type: number }
+        total: { type: number }
+        paymentStatus:
+          {
+            type: string,
+            enum: [not_started, processing, paid, failed, partially_refunded, refunded, disputed],
+          }
+        commission: { type: number, description: Admin-only platform commission }
+        courierCommission: { type: number, description: Stored NABYA courier commission; courier and admin audiences only }
+        courierCommissionLabel: { type: string, enum: ["NABYA courier commission"] }
+        customerPlatformFee: { type: number, description: Customer fee captured in the quote, added once at Checkout }
+        pricingVersion: { type: string, description: Immutable quote pricing version; legacy_quote for historical records }
+        providerCommission: { type: number, description: Stored provider commission; provider and admin audiences only }
+        providerCommissionBase: { type: string, description: Provider commission basis; provider and admin audiences only }
+        providerEarnings: { type: number, description: Provider and admin audiences only }
+        driverEarnings: { type: number, description: Courier and admin audiences only }
+        status: { type: string }
+        createdAt: { type: string }
+        driver:
+          { allOf: [{ $ref: "#/components/schemas/PublicDriver" }], nullable: true }
+    OrderInput:
+      type: object
+      required: [kind, providerId, providerName, items, address, deliveryFee]
+      properties:
+        kind:
+          {
+            type: string,
+            enum: [food, pharmacy, grocery, parcel, laundry, trades, shopping],
+          }
+        providerId: { type: string }
+        providerName: { type: string }
+        items:
+          { type: array, items: { $ref: "#/components/schemas/OrderItem" } }
+        address: { type: string }
+        deliveryFee: { type: number }
+        pickupAddress: { type: string }
+        deliveryAddress: { type: string }
+        locations:
+          type: array
+          items: { $ref: "#/components/schemas/TransactionLocationInput" }
+        description: { type: string }
+        parcelSize: { type: string }
+        tradeCategory:
+          {
+            type: string,
+            enum: [Plumber, Electrician, Cleaner, Handyman, Gardener, Painter],
+          }
+    Ride:
+      type: object
+      required:
+        [
+          id,
+          distance,
+          duration,
+          fare,
+          status,
+          driver,
+        ]
+      properties:
+        id: { type: string }
+        customerId: { type: string, description: Admin-only authenticated customer owner }
+        pickup: { type: string, description: Hidden from couriers until assignment }
+        destination: { type: string, description: Hidden from couriers until assignment }
+        pickupLocation: { $ref: "#/components/schemas/StoredLocation" }
+        destinationLocation: { $ref: "#/components/schemas/StoredLocation" }
+        rideTier: { type: string, enum: [standard, premium], default: standard }
+        trackingAvailability: { type: string, enum: [current, stale, unavailable] }
+        distance: { type: number }
+        duration: { type: string }
+        fare: { type: number }
+        customerPlatformFee: { type: number, description: Quoted customer platform fee, charged once }
+        pricingVersion: { type: string }
+        rideCommission: { type: number, description: Stored ride commission; driver and admin audiences only }
+        paymentStatus:
+          {
+            type: string,
+            enum: [not_started, processing, paid, failed, partially_refunded, refunded, disputed],
+          }
+        commission: { type: number, description: Admin-only platform commission }
+        driverEarnings: { type: number, description: Courier and admin audiences only }
+        status: { type: string }
+        driver:
+          { allOf: [{ $ref: "#/components/schemas/PublicDriver" }], nullable: true }
+    RideInput:
+      type: object
+      required: [pickup, destination, distance, duration]
+      properties:
+        pickup: { type: string }
+        destination: { type: string }
+        pickupLocation: { $ref: "#/components/schemas/TransactionLocationInput" }
+        destinationLocation: { $ref: "#/components/schemas/TransactionLocationInput" }
+        rideTier: { type: string, enum: [standard, premium], default: standard }
+        distance: { type: number }
+        duration: { type: string }
+        fare:
+          {
+            type: number,
+            description: Legacy display estimate; the server derives the stored fare from distance,
+          }
+    StatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string }
+    DecisionInput:
+      type: object
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [accept, reject, review] }
+    RequestResult:
+      oneOf:
+        - $ref: "#/components/schemas/Order"
+        - $ref: "#/components/schemas/Ride"
+    DashboardSummary:
+      type: object
+      required:
+        [
+          customers,
+          restaurants,
+          pharmacies,
+          drivers,
+          foodOrders,
+          pharmacyOrders,
+          rides,
+          transactionValue,
+          categoryCounts,
+          totalProviders,
+          totalTransactions,
+          grossMarketplaceValue,
+          commission,
+          commissionEarned,
+          activeRequests,
+          completedTransactions,
+          revenue,
+        ]
+      properties:
+        customers: { type: number }
+        restaurants: { type: number }
+        pharmacies: { type: number }
+        drivers: { type: number }
+        foodOrders: { type: number }
+        pharmacyOrders: { type: number }
+        rides: { type: number }
+        transactionValue: { type: number }
+        categoryCounts:
+          type: object
+          required:
+            [food, pharmacy, grocery, parcel, laundry, trades, shopping, rides]
+          properties:
+            food: { type: number }
+            pharmacy: { type: number }
+            grocery: { type: number }
+            parcel: { type: number }
+            laundry: { type: number }
+            trades: { type: number }
+            shopping: { type: number }
+            rides: { type: number }
+        totalProviders: { type: number }
+        totalTransactions: { type: number }
+        grossMarketplaceValue: { type: number }
+        commission: { type: number }
+        commissionEarned: { type: number, description: Quoted gross commission, not realized net earnings }
+        pricingVersion: { type: string }
+        customerPlatformFee: { type: number }
+        reportMode: { type: string, enum: [test, live], description: Stripe mode the flat captured figures below cover; TEST and LIVE are never summed }
+        capturedCommissionGross: { type: number, description: Gross commission on verified Stripe-captured payments in reportMode before refunds and costs }
+        customerFeeGross: { type: number, description: Recorded customer fees on captured payments, separate from operator commission }
+        customerRefunded: { type: number }
+        disputedGross: { type: number }
+        capturedTestCount: { type: number, minimum: 0 }
+        capturedLiveCount: { type: number, minimum: 0 }
+        excludedUnclassifiedPaymentCount: { type: number, minimum: 0, description: Captured payments with a NULL or unrecognised Stripe mode, excluded from every figure }
+        refundReconciliationPendingCount: { type: number, minimum: 0 }
+        courierCommissionEarned: { type: number, description: Stored NABYA courier commission, without repricing historical orders }
+        courierCommissionLabel: { type: string, enum: ["NABYA courier commission"] }
+        courierCommissionRatePercent: { type: number, description: Current NABYA courier commission rate for new quotes only }
+        activeRequests: { type: number }
+        completedTransactions: { type: number }
+        revenue:
+          { type: array, items: { $ref: "#/components/schemas/RevenuePoint" } }
+    RevenuePoint:
+      type: object
+      required: [label, value]
+      properties:
+        label: { type: string }
+        value: { type: number }
+    CommissionSettings:
+      type: object
+      required: [commission]
+      properties:
+        commission: { type: number }
+    CommissionInput:
+      type: object
+      required: [commission]
+      properties:
+        expectedCommission: { type: number, minimum: 0, maximum: 100, description: Previously reviewed rate; required for production compare-and-set }
+        confirmedProspective: { type: boolean, description: Confirms prospective provider and ride rate change; required in production }
+        commission: { type: number, minimum: 0, maximum: 100 }
+    Phase5Service:
+      type: string
+      enum: [food, rides, pharmacy, grocery, parcel, laundry, trades, shopping]
+    CredentialLifecycle:
+      type: string
+      enum: [submitted, under_review, verified, more_information_required, rejected, expired, superseded]
+    CredentialSubmissionInput:
+      type: object
+      required: [service, credentialType, issueDate, expiryDate]
+      properties:
+        service: { $ref: "#/components/schemas/Phase5Service" }
+        credentialType: { type: string, minLength: 1, maxLength: 120 }
+        frameworkVersion: { type: string, enum: [phase3, phase6] }
+        jurisdiction: { type: string, minLength: 1, maxLength: 120 }
+        issuingAuthority: { type: string, minLength: 1, maxLength: 240 }
+        credentialNumber: { type: string, minLength: 1, maxLength: 240, description: Private evidence field; never returned to owners }
+        issueDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+        insuranceProviderName: { type: string, maxLength: 240 }
+        insurancePolicyReference: { type: string, maxLength: 240, description: Private evidence field; never returned to owners }
+        insuranceCoverageType: { type: string, maxLength: 120 }
+        insuranceCoverageLimit: { type: string, maxLength: 120 }
+        insuranceMetadata: { type: object, additionalProperties: true, description: Private evidence metadata }
+        privateMetadata: { type: object, additionalProperties: true, description: Private evidence metadata; tradeCategory is accepted only when required by the trades policy }
+        reviewReminderDate: { type: string, format: date }
+        supersedesCredentialId: { type: string, minLength: 1 }
+    OwnerCredential:
+      type: object
+      description: Owner-safe credential projection. It intentionally omits credential numbers, policy numbers, document references, private metadata and admin review notes.
+      required: [id, subjectType, subjectId, service, credentialType, frameworkVersion, jurisdiction, issueDate, expiryDate, lifecycle, submittedAt, decidedAt, supersedesCredentialId, version, reminder30DueAt, reminder7DueAt, reviewReminderDate, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        subjectType: { type: string, enum: [provider, courier] }
+        subjectId: { type: string }
+        service: { $ref: "#/components/schemas/Phase5Service" }
+        credentialType: { type: string }
+        frameworkVersion: { type: ["string", "null"], enum: [phase3, phase6, null] }
+        jurisdiction: { type: ["string", "null"] }
+        issuingAuthority: { type: ["string", "null"] }
+        issueDate: { type: string, format: date }
+        expiryDate: { type: string, format: date }
+        lifecycle: { $ref: "#/components/schemas/CredentialLifecycle" }
+        submittedAt: { type: string, format: date-time }
+        decidedAt: { type: ["string", "null"], format: date-time }
+        supersedesCredentialId: { type: ["string", "null"] }
+        version: { type: number, multipleOf: 1 }
+        reminder30DueAt: { type: ["string", "null"], format: date-time }
+        reminder7DueAt: { type: ["string", "null"], format: date-time }
+        reviewReminderDate: { type: ["string", "null"], format: date }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    CredentialRequirementStatus:
+      type: object
+      required: [id, label, status, expiryDate, reviewReminderDate]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        status:
+          type: string
+          enum: [missing, submitted, under_review, verified, more_information_required, rejected, expired, superseded]
+        expiryDate: { type: ["string", "null"], format: date }
+        reviewReminderDate: { type: ["string", "null"], format: date }
+    OwnerCredentialServiceStatus:
+      type: object
+      required: [service, enrolled, eligible, requirements]
+      properties:
+        service: { $ref: "#/components/schemas/Phase5Service" }
+        enrolled: { type: boolean }
+        eligible: { type: boolean }
+        requirements:
+          type: array
+          items: { $ref: "#/components/schemas/CredentialRequirementStatus" }
+    OwnerCredentialStatusResponse:
+      type: object
+      required: [subjectType, subjectId, services]
+      properties:
+        subjectType: { type: string, enum: [provider, courier] }
+        subjectId: { type: string }
+        services:
+          type: array
+          items: { $ref: "#/components/schemas/OwnerCredentialServiceStatus" }
+    AdminCredential:
+      allOf:
+        - $ref: "#/components/schemas/OwnerCredential"
+        - type: object
+          description: Admin-only credential projection with private evidence and review fields.
+          required: [accountUserId, credentialNumber, insuranceProviderName, insurancePolicyReference, insuranceCoverageType, insuranceCoverageLimit, insuranceMetadata, documentReference, privateMetadata, decidedByUserId, privateReviewNotes, reminder30RecordedAt, reminder7RecordedAt, retainedUntil]
+          properties:
+            accountUserId: { type: string }
+            credentialNumber: { type: ["string", "null"] }
+            insuranceProviderName: { type: ["string", "null"] }
+            insurancePolicyReference: { type: ["string", "null"] }
+            insuranceCoverageType: { type: ["string", "null"] }
+            insuranceCoverageLimit: { type: ["string", "null"] }
+            insuranceMetadata: { type: ["object", "null"], additionalProperties: true }
+            documentReference: { type: ["string", "null"] }
+            privateMetadata: { type: ["object", "null"], additionalProperties: true }
+            decidedByUserId: { type: ["string", "null"] }
+            privateReviewNotes: { type: ["string", "null"] }
+            reminder30RecordedAt: { type: ["string", "null"], format: date-time }
+            reminder7RecordedAt: { type: ["string", "null"], format: date-time }
+            retainedUntil: { type: string, format: date-time }
+    CredentialAuditEvent:
+      type: object
+      additionalProperties: true
+      required: [id, credentialId, subjectType, subjectId, service, eventType, fromLifecycle, toLifecycle, actorUserId, snapshot, occurredAt, retainedUntil]
+      properties:
+        id: { type: string }
+        credentialId: { type: string }
+        subjectType: { type: string, enum: [provider, courier] }
+        subjectId: { type: string }
+        service: { $ref: "#/components/schemas/Phase5Service" }
+        eventType: { type: string }
+        fromLifecycle: { type: ["string", "null"] }
+        toLifecycle: { $ref: "#/components/schemas/CredentialLifecycle" }
+        actorUserId: { type: string }
+        snapshot: { type: object, additionalProperties: true }
+        occurredAt: { type: string, format: date-time }
+        retainedUntil: { type: string, format: date-time }
+    AdminCredentialDetail:
+      type: object
+      required: [credential, audit]
+      properties:
+        credential: { $ref: "#/components/schemas/AdminCredential" }
+        audit:
+          type: array
+          items: { $ref: "#/components/schemas/CredentialAuditEvent" }
+    CredentialReviewInput:
+      type: object
+      required: [lifecycle]
+      properties:
+        lifecycle: { type: string, enum: [under_review, verified, more_information_required, rejected, expired] }
+        privateReviewNotes: { type: string, maxLength: 5000 }
+    ProviderSetupAudit:
+      type: object
+      required: [id, name, status, listedOfferings, payoutSetupReady, bookable, issues]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        status: { type: string }
+        listedOfferings: { type: integer, minimum: 0 }
+        payoutSetupReady: { type: boolean, description: Stored flags only; not independent Stripe verification }
+        bookable: { type: boolean, description: Provider setup passes stored checks; service activation and courier availability remain separate }
+        issues: { type: array, items: { type: string } }
+    ServiceSetupAudit:
+      type: object
+      required: [service, configuredStatus, deliveryFee, availableProviders, availableCouriers, providers, issues]
+      properties:
+        service: { $ref: "#/components/schemas/Phase5Service" }
+        configuredStatus: { type: string }
+        deliveryFee: { type: number, nullable: true, description: Zero delivery fee; null for passenger rides }
+        availableProviders: { type: integer, minimum: 0 }
+        availableCouriers: { type: integer, minimum: 0, description: Stored operational and service eligibility; address and ride-tier eligibility require booking checks }
+        providers: { type: array, items: { $ref: "#/components/schemas/ProviderSetupAudit" } }
+        issues: { type: array, items: { type: string } }
+    AdminServiceReadinessAudit:
+      type: object
+      required: [generatedAt, mode, productionVerified, services]
+      properties:
+        generatedAt: { type: string, format: date-time }
+        mode: { type: string, enum: [test, live] }
+        productionVerified: { type: boolean, enum: [false], description: This configuration audit never certifies production readiness }
+        services: { type: array, items: { $ref: "#/components/schemas/ServiceSetupAudit" } }
+    ServiceReadiness:
+      type: object
+      required: [service, status, reviewNotes, updatedAt]
+      properties:
+        service: { $ref: "#/components/schemas/Phase5Service" }
+        status: { type: string, enum: [draft, compliance_review, ready, live] }
+        reviewNotes: { type: ["string", "null"] }
+        updatedAt: { type: ["string", "null"], format: date-time }
+    AdminServiceReadinessResponse:
+      type: object
+      required: [services, statuses]
+      properties:
+        services:
+          type: array
+          items: { $ref: "#/components/schemas/ServiceReadiness" }
+        statuses:
+          type: array
+          items: { type: string, enum: [draft, compliance_review, ready, live] }
+    ServiceReadinessUpdate:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [draft, compliance_review, ready, live] }
+        reviewNotes: { type: ["string", "null"], maxLength: 2000 }
+    Review:
+      type: object
+      required: [id, serviceType, transactionType, transactionId, subjectType, subjectId, rating, hidden, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        transactionType: { type: string, enum: [order, ride] }
+        transactionId: { type: string }
+        subjectType: { type: string, enum: [provider, driver] }
+        subjectId: { type: string }
+        rating: { type: number, minimum: 1, maximum: 5 }
+        reviewText: { type: ["string", "null"] }
+        hidden: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ReviewInput:
+      type: object
+      required: [transactionType, transactionId, subjectType, rating]
+      properties:
+        transactionType: { type: string, enum: [order, ride] }
+        transactionId: { type: string }
+        subjectType: { type: string, enum: [provider, driver] }
+        rating: { type: number, minimum: 1, maximum: 5 }
+        reviewText: { type: string, maxLength: 2000 }
+    ReviewReportInput:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 3, maxLength: 200 }
+        details: { type: string, maxLength: 2000 }
+    ReviewReport:
+      type: object
+      required: [id, reviewId, reason, status, createdAt]
+      properties:
+        id: { type: string }
+        reviewId: { type: string }
+        reason: { type: string }
+        status: { type: string }
+        createdAt: { type: string, format: date-time }
+    RatingSummary:
+      type: object
+      required: [subjectType, subjectId, serviceType, averageRating, reviewCount, recentReviews, premiumQualityPolicy]
+      properties:
+        subjectType: { type: string, enum: [provider, driver] }
+        subjectId: { type: string }
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        averageRating: { type: ["number", "null"] }
+        reviewCount: { type: number }
+        recentReviews:
+          type: array
+          items:
+            type: object
+            required: [id, rating, reviewText, createdAt]
+            properties:
+              id: { type: string }
+              rating: { type: number }
+              reviewText: { type: ["string", "null"] }
+              createdAt: { type: string, format: date-time }
+        premiumQualityPolicy:
+          type: object
+          required: [ratingThreshold, minimumCompletedReviews, enforced]
+          properties:
+            ratingThreshold: { type: number }
+            minimumCompletedReviews: { type: ["number", "null"] }
+            enforced: { type: boolean }
+    SupportCaseInput:
+      type: object
+      required: [serviceType, category, severity, summary]
+      properties:
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        transactionType: { type: string, enum: [order, ride] }
+        transactionId: { type: string }
+        category: { type: string, enum: [service_quality, missing_incorrect_item, late_delivery_service, refund_cancellation_dispute, provider_driver_conduct, safety_concern, payment_issue, fraud_suspicious_activity, other] }
+        severity: { type: string, enum: [routine, serious, emergency] }
+        summary: { type: string, minLength: 10, maxLength: 4000 }
+        refundOnly: { type: boolean, default: false, description: "Explicit refund-only closure consent. Requires an owned captured payment, routine severity and refund/cancellation category. General and historical cases stay manual." }
+        emergencyGuidanceAcknowledged: { type: boolean }
+        evidenceReferences: { type: array, maxItems: 10, items: { type: string } }
+    CustomerSupportCase:
+      type: object
+      required: [id, serviceType, category, severity, status, summary, emergencyGuidance, createdAt, updatedAt, events]
+      properties:
+        id: { type: string }
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        transactionType: { type: ["string", "null"], enum: [order, ride, null] }
+        transactionId: { type: ["string", "null"] }
+        category: { type: string }
+        severity: { type: string, enum: [routine, serious, emergency] }
+        status: { type: string }
+        summary: { type: string }
+        refundOnly: { type: boolean }
+        emergencyGuidance: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        events: { type: array, items: { type: object, additionalProperties: true } }
+    OperationalSupportCase:
+      type: object
+      required: [id, serviceType, category, severity, status, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        transactionType: { type: ["string", "null"] }
+        transactionId: { type: ["string", "null"] }
+        category: { type: string }
+        severity: { type: string }
+        status: { type: string }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    AdminReview:
+      allOf:
+        - { $ref: "#/components/schemas/Review" }
+        - type: object
+          required: [customerId, reports, moderationHistory]
+          properties:
+            customerId: { type: string }
+            reports: { type: array, items: { type: object, additionalProperties: true } }
+            moderationHistory: { type: array, items: { type: object, additionalProperties: true } }
+    AdminSupportCase:
+      type: object
+      additionalProperties: true
+      required: [id, customerId, serviceType, category, severity, status, customerSummary, evidenceReferences, events, notes]
+      properties:
+        id: { type: string }
+        customerId: { type: string }
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        category: { type: string }
+        severity: { type: string }
+        status: { type: string }
+        customerSummary: { type: string }
+        evidenceReferences: { type: ["array", "null"], items: { type: string } }
+        events: { type: array, items: { type: object, additionalProperties: true } }
+        notes: { type: array, items: { type: object, additionalProperties: true } }
+    AdminCaseUpdate:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [open, under_review, waiting_for_customer, waiting_for_provider, resolved, closed] }
+        customerVisibleNote: { type: string, maxLength: 2000 }
+        internalNote: { type: string, maxLength: 4000 }
+    FraudSignal:
+      type: object
+      additionalProperties: true
+      required: [id, subjectType, subjectId, signalType, severity, privateDetails, status, createdAt]
+      properties:
+        id: { type: string }
+        subjectType: { type: string, enum: [customer, provider, driver] }
+        subjectId: { type: string }
+        signalType: { type: string }
+        severity: { type: string }
+        privateDetails: { type: string }
+        status: { type: string }
+        createdAt: { type: string, format: date-time }
+    ServiceRestriction:
+      type: object
+      additionalProperties: true
+      required: [id, subjectType, subjectId, serviceType, reason, actorId, effectiveAt, createdAt]
+      properties:
+        id: { type: string }
+        subjectType: { type: string, enum: [provider, driver] }
+        subjectId: { type: string }
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        reason: { type: string }
+        actorId: { type: string }
+        effectiveAt: { type: string, format: date-time }
+        endsAt: { type: ["string", "null"], format: date-time }
+        reviewAt: { type: ["string", "null"], format: date-time }
+        liftedAt: { type: ["string", "null"], format: date-time }
+    ServiceRestrictionInput:
+      type: object
+      required: [subjectType, subjectId, serviceType, reason]
+      properties:
+        subjectType: { type: string, enum: [provider, driver] }
+        subjectId: { type: string }
+        serviceType: { $ref: "#/components/schemas/Phase5Service" }
+        reason: { type: string, minLength: 5 }
+        effectiveAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        reviewAt: { type: string, format: date-time }
+    OperationalCaseResponseInput:
+      type: object
+      required: [response]
+      properties:
+        response: { type: string, minLength: 3, maxLength: 2000 }
+    ReviewModerationInput:
+      type: object
+      required: [hidden, note]
+      properties:
+        hidden: { type: boolean }
+        note: { type: string, minLength: 3, maxLength: 2000 }
+    FraudSignalDecisionInput:
+      type: object
+      required: [status, decisionNote]
+      properties:
+        status: { type: string, enum: [reviewed, dismissed, actioned] }
+        decisionNote: { type: string, minLength: 3 }
+    RestrictionLiftInput:
+      type: object
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 5 }

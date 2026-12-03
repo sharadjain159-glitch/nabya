@@ -1,0 +1,8 @@
+{
+  "version": "launch-limits-2026-11-09",
+  "retailKinds": ["food", "grocery", "shopping"],
+  "maxUnitsPerItem": 10,
+  "maxUnitsPerOrder": 50,
+  "maxServiceCents": 50000,
+  "singleBookingKinds": ["parcel", "trades"]
+}

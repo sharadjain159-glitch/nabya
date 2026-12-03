@@ -1,0 +1,1757 @@
+{
+  "metadata": {
+    "id": "website",
+    "title": "Website Terms & Conditions",
+    "route": "/website-terms",
+    "version": "2026-10-22",
+    "sourceFile": "0_2026.10.22_-_Website_Terms_&_Conditions_-_Nabya_(PR-036281-_1792793567840.docx",
+    "sourceSha256": "bac4f7d3f08e6fc45958f8fa5ded31882fd481a05c41a95841160bb2b3ea39bb",
+    "textSha256": "5b1ad0c5e5827b4f3710cd5b80f713f3da2ee905dc9fe1b51a70e67384cf5d09",
+    "sourceCharacters": 10229,
+    "download": "/legal/2026-10-22/website.docx",
+    "publicationSha256": "bc38faa0d8a7cd03aa169834d1b272f303d939a4d6a955b249842db8025a1b6a",
+    "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "WEBSITE TERMS AND CONDITIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "INTRODUCTION",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "1",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "These terms and conditions (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Terms",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") apply when you use this website, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://nabya.com.au/",
+          "bold": false,
+          "italic": false,
+          "href": "https://nabya.com.au/"
+        },
+        {
+          "text": ", and any related ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " mobile application, platform, service, content or functionality that links to these Terms (together, the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Website",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ").",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You agree to be bound by these Terms which form a binding contractual agreement between you and us, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Pty Ltd (ACN 702 890 784; ABN ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "21 702 890 784",
+          "bold": false,
+          "italic": false,
+          "href": "https://abr.business.gov.au/ABN/View?id=21702890784"
+        },
+        {
+          "text": "), trading as ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ",",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " our",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ",",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " we or us",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ")",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": true,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If you don",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "’",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "t agree to these Terms, you must refrain from using the Website.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We may change these Terms at any time by updating this page of the Website, and your continued use of the Website following such an update will represent an agreement by you to be bound by the Terms as amended.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " operates an online marketplace platform that connects customers with independent providers, merchants, restaurants, pharmacies, drivers, couriers, tradespeople and other service providers. Unless we expressly state otherwise, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " is not the supplier of the underlying goods or services offered, sold, provided or delivered by those independent providers. Additional terms governing the use of the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " marketplace platform, including transactions between users and independent providers, may apply and will be made available separately.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ACCESS AND USE OF THE WEBSITE",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "2",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You must only use the Website in accordance with these Terms and any applicable laws, and must ensure that your employees, sub-contractors and any other agents who use or access the Website comply with the Terms and any applicable laws.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "YOUR OBLIGATIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "3",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You must not:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "copy, mirror, reproduce, translate, adapt, vary, modify, sell, decipher or decompile any part or aspect of the Website without ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "our",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " express consent;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "use ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Website for any purpose other than browsing, accessing information about ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and its services, accessing or using the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " platform, selecting, requesting, booking, ordering, purchasing, offering or providing goods or services through the Website in accordance with any applicable term",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "s",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ";",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "use, or attempt to use, the Website in a manner that is illegal or fraudulent or facilitates illegal or fraudulent activity;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "use, or attempt to use, the Website in a manner that may interfere with, disrupt or create undue burden on the Website or the servers or networks that host the Website;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "use the Website with the assistance of any automated scripting tool or software;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "act in a way that may diminish or adversely impact ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "our",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " reputation, including by linking to the Website on any other website; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "attempt to breach the security of the Website, or otherwise interfere with the normal functions of the Website, including by:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "gaining unauthorised access to Website accounts or data;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "scanning, probing or testing the Website for security vulnerabilities;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "overloading, flooding, mailbombing, crashing or submitting a virus to the Website; or",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "instigate or participate in a denial-of-service attack against the Website.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iv)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "INFORMATION ON THE WEBSITE",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "4",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "While we will use our best endeavours to ensure the Website is ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "as up-to-date and accurate as possi",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "ble, you acknowledge and agree that from time to time, you may encounter the following issues:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Website",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "may have errors or defects;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Website",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "may not be accessible at times;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "messages sent through the Website",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "may not be delivered promptly, or delivered at all;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "information you receive or supply through the",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Website",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "may not be secure or confidential; ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "any information provided through the Website",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "may not be accurate or true",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "; or",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "information, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "content, listings, pricing, availability, estimated times, ratings, reviews, descriptions and other materials displayed on the Website may be supplied by independent providers or other third parties and may change without notice",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "reserve the right to change any information or functionality on the Website by updating the Website at any time without notice, including ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " platform features and Website Content. Information displayed by independent providers, including product or service descriptions, prices, availability and estimated times, may also change from time to time and may be subject to separate terms applying to the relevant transaction",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "INTELLECTUAL PROPERTY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "5",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "retain ownership of the Website and all materials on the Website that are owned or licensed by us (including text, graphics, logos, design, icons, images, sound and video recordings, downloads and software) (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Website",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Content",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") and reserve all rights in any intellectual property rights owned or licensed by us not expressly granted to you. Content, listings, trademarks, images and other materials supplied by independent providers or other third parties may be owned by those parties or licensed to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " for use on the Website",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You may make a temporary electronic copy of all or part of the Website for the sole purpose of viewing it. You must not otherwise reproduce, transmit, adapt, distribute, sell, modify or publish the Website or any Website Content without prior written consent from ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "us",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " or as permitted by law.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "LINKS TO OTHER WEBSITES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "6",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Website may contain links to other websites that are not our responsibility. We have no control over the content of the linked websites and we are not responsible for it.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Inclusion of any linked website on the Website does not imply our approval or endorsement of the linked website.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "SECURITY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "7",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We do",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " not accept responsibility for loss or damage to computer systems, mobile phones or other electronic devices arising in connection with use of the Website. You should take your own precautions to ensure that the process that you employ for accessing the Website does not expose you to risk of viruses, malicious computer code or other forms of interference.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "REPORTING MISUSE",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "8",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If you become aware of misuse of the Website by any person, any errors in the material on the Website or any difficulty in accessing or using the Website, please contact us immediately using the contact details or form provided on our Website.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "PRIVACY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "9",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You agree to be bound by our Privacy Policy, which can be found",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " at ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://nabya.com.au/privacy",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "LIABILITY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "10",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Nothing in these Terms excludes, restricts or modifies any consumer guarantee, right or remedy under the Australian Consumer Law or any other law that cannot lawfully be excluded, restricted or modified.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Subject to the paragraph above, we make no warranties or representations about this Website or any of its content and will not be responsible to you or any third party for any direct or consequential loss suffered in connection with the use of this Website. To the maximum extent permitted by law, we exclude liability for loss arising due to your use of our Website and/or the information or materials contained on it.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "This clause applies to the Website and general Website Content only. Any liability, refund, cancellation, payment, service, provider, customer or transaction-specific provisions applying to use of the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " marketplace platform will be addressed in the separate Platform Terms and Conditions.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "GENERAL",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "GOVERNING LAW AND JURISDICTION",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11.1",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "This agreement is governed by the law applying in ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "New South Wales, Australia",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". Each party irrevocably submits to the exclusive jurisdiction of the courts of ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "New South Wales, Australia",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and courts of appeal from them in respect of any proceedings arising out of or in connection with this agreement. Each party irrevocably waives any objection to the venue of any legal process on the basis that the process has been brought in an inconvenient forum.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "WAIVER",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11.2",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "No party to this agreement may rely on the words or conduct of any other party as a waiver of any right unless the waiver is in writing and signed by the party granting the waiver.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "SEVERANCE",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11.3",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Any term of this agreement which is wholly or partially void or unenforceable is severed to the extent that it is void or unenforceable. The validity and enforceability of the remainder of this agreement is not limited or otherwise affected.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "JOINT AND SEVERAL LIABILITY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11.4",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "An obligation or a liability assumed by, or a right conferred on, two or more persons binds or benefits them jointly and severally.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ASSIGNMENT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11.5",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "A party cannot assign, novate or otherwise transfer any of its rights or obligations under this agreement without the prior written consent of the other party.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ENTIRE AGREEMENT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11.6",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "This agreement embodies the entire agreement between the parties and supersedes any prior negotiation, conduct, arrangement, understanding or agreement, express or implied, in relation to the subject matter of this agreement.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 2,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "INTERPRETATION",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11.7",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "singular and plural",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") words in the singular includes the plural (and vice versa);",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "gender",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") words indicating a gender includes the corresponding words of any other gender;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "defined terms",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") if a word or phrase is given a defined meaning, any other part of speech or grammatical form of that word or phrase has a corresponding meaning;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "person",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "“",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "person",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "”",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " or ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "“",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "you",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "”",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " includes an individual, the estate of an individual, a corporation, an authority, an association, consortium or joint venture (whether incorporated or unincorporated), a partnership, a trust and any other entity;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "party",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to a party includes that party",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "’",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "s executors, administrators, successors and permitted assigns, including persons taking by way of novation and, in the case of a trustee, includes any substituted or additional trustee;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "this agreement",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to a party, clause, paragraph, schedule, exhibit, attachment or annexure is a reference to a party, clause, paragraph, schedule, exhibit, attachment or annexure to or of this agreement, and a reference to this agreement includes all schedules, exhibits, attachments and annexures to it;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "document",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to a document (including this agreement) is to that document as varied, novated, ratified or replaced from time to time;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "headings",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") headings and words in bold type are for convenience only and do not affect interpretation;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(h)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "includes",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") the word ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "“",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "includes",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "”",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and similar words in any form is not a word of limitation;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "adverse interpretation",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") no provision of this agreement will be interpreted adversely to a party because that party was responsible for the preparation of this agreement or that provision; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(j)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "currency",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to $, or ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "“",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "dollar",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "”",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", is to Australian currency, unless otherwise agreed in writing.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(k)",
+      "level": 3,
+      "heading": null
+    }
+  ]
+}

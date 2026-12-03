@@ -1,0 +1,6063 @@
+{
+  "metadata": {
+    "id": "marketplace",
+    "title": "Marketplace Platform Terms & Conditions",
+    "route": "/terms",
+    "version": "2026-10-22",
+    "sourceFile": "0_2026.10.22_-_Marketplace_Platform_Terms_&_Conditions_-_Naby_1792793685027.docx",
+    "sourceSha256": "5ef901395874a46919c6b68aa7ce9f04a86cfd5f9e98f8851def919c8a0db517",
+    "textSha256": "62313a86809684f48abce11ec066f89914a1d27ec757e9241e68ffed96f59864",
+    "sourceCharacters": 51989,
+    "download": "/legal/2026-10-22/marketplace.docx",
+    "publicationSha256": "f190d6f44354b06a8cbfe953f65010f2e41c49f2ef0f9850ee5ad21902d9b317",
+    "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "runs": [],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "paragraph",
+              "runs": [
+                {
+                  "text": "Welcome to ",
+                  "bold": true,
+                  "italic": false,
+                  "href": null
+                },
+                {
+                  "text": "NABYA! NABYA is an online marketplace platform that helps Customers connect with independent restaurants, pharmacies, retailers, grocery providers, couriers, laundry providers, tradespeople, drivers, transport providers and other service providers. NABYA facilitates bookings, orders, payments and related marketplace functionality, but does not itself provide the underlying goods or services unless we expressly tell you otherwise.",
+                  "bold": true,
+                  "italic": false,
+                  "href": null
+                }
+              ],
+              "label": "",
+              "level": 0,
+              "heading": null
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "WHAT PARTS OF THESE TERMS APPLY TO ME? ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "This agreement governs your use of the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " website available at",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://",
+          "bold": false,
+          "italic": false,
+          "href": "https://nabya.com.au/"
+        },
+        {
+          "text": "nabya",
+          "bold": false,
+          "italic": false,
+          "href": "https://nabya.com.au/"
+        },
+        {
+          "text": ".com.au/",
+          "bold": false,
+          "italic": false,
+          "href": "https://nabya.com.au/"
+        },
+        {
+          "text": ", any ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " mobile application, and any other services made available through them (together, the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Platform",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "). By using the Platform, you agree to be bound by this agreement, which forms a binding contractual agreement between you, the User, and us, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Pty Ltd (ACN 702 890 784; ABN ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "21 702 890 784",
+          "bold": false,
+          "italic": false,
+          "href": "https://abr.business.gov.au/ABN/View?id=21702890784"
+        },
+        {
+          "text": "), trading as ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Company",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "we",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " or ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "us",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "). ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The remainder of this agreement is divided into three parts:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Part A",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "All Users",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "), which sets out terms that apply to all Users;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "•",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Part B",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Service Providers",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "), which sets out additional terms that apply to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Service Providers",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", being ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "independent businesses and persons who offer, sell, supply, deliver or arrange goods, transport, delivery, trade, laundry, food, pharmacy, retail or other services through the Platform, including merchants, restaurants, pharmacies, grocery providers, retailers, tradespeople, couriers, drivers and transport providers",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "•",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Part C",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Customers",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "), which sets out additional terms that apply to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Customers",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", being ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "persons who use the Platform to browse, request, order, book, purchase or receive goods or services from Service Providers",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "•",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If you intend to use the Platform as a Service Provider, only ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Part A",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Part B",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " of these terms will apply to you. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If you intend to use the Platform as a Customer, only ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Part A",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Part C",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " of these terms will apply to you. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "When we talk about the “",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Services",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "” in this agreement,",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " we mean the Platform and ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "’s marketplace, technology, payment-facilitation, communication, customer support and related services made available through the Platform. The Services do not include the underlying goods or services supplied by a Service Provider, except where we expressly state otherwis",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "e.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "\n",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "All Users",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "Part A",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ELIGIBILITY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "1",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Platform is not intended for use by any person who has previously been suspended or prohibited from using the Platform. You must be at least 18 years old to create an Account, register as a Service Provider, place an order, make a booking, request a ride, arrange a delivery, provide payment details or otherwise enter into a transaction through the Platform. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "A person under 18 years old may only use the Platform under the supervision of, and through an Account held by, their parent or legal guardian. The parent or legal guardian is responsible for that person’s use of the Platform and compliance with this agreement. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Notwithstanding ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "preceding two paragraphs",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", some goods and services available through the Platform may have additional age, identity, licensing, health, safety or legal requirements. You must not use the Platform to obtain, request, provide, deliver or arrange any goods or services unless you meet all requirements notified on the Platform or imposed by applicable law.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If you use the Platform on behalf of a company or organisation you warrant that you have the necessary authority from that company or organisation to do so. If you are signing up not as an individual but on behalf of your company, your employer, an organisation, government or other legal entity (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Represented Entity",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "), then “you” or “User” means the Represented Entity and you are binding the Represented Entity to this agreement. If you are accepting this agreement and using our Services on behalf of a Represented Entity, you represent and warrant that you are authorised to do so. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ACCOUNTS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "2",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "In order to use most of the functionality of the Platform, all Users are required to sign-up, register and receive an account through the Platform (an ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Account",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ").",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "A",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "s part of the Account registration process and your continued use of the Platform, you may be required to provide personal information and other details, including your email address, first and last name, preferred username, secure password, billing, postal and physical addresses, mobile telephone number, payment information, booking and location details, and any other information reasonably required by the Company from time to time. If you register or use an Account as a Service Provider, we may also require information and documents relevant to your business and the services you offer, including your business name, ABN, business address, qualifications, licences, registrations, permits, insurance, vehicle details, identity documents, evidence of authority and compliance records",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You warrant that any information you give to the Company in the course of completing the Account registration process will always be accurate, honest, correct and up to date.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Unless the Platform, a Service Listing or an accepted transaction permits otherwise, communications between Users concerning a proposed or accepted transaction must take place through the Platform. You must not use the Platform to share contact details, solicit transactions outside the Platform or otherwise avoid ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "’s payment, commission or fee arrangements. This clause does not prevent communications reasonably required to perform an accepted transaction, including communications necessary to arrange a delivery, ride, collection, attendance at premises, safety issue or customer support matter",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Once you complete the Account registration process, the Company may, in its absolute discretion, choose to accept you as a registered user within the Platform and provide you with an Account.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Company may suspend, restrict or cancel your Account, listing, access to a Service Category or use of the Platform where we reasonably consider this necessary, including because you have failed to comply with this agreement, there is a safety, security, fraud, legal, regulatory, payment, privacy or compliance concern, or we reasonably suspect that your use of the Platform may expose another person, the Platform or the Company to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "harm, loss or unacceptable risk. Where reasonably practicable, we will give you notice of the action and the reason for it",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Any suspension, restriction or cancellation of your Account under this clause is subject to the preceding paragraph and the termination provisions in Part A.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "USER OBLIGATIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "3",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "As a User, you agree:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "not to intimidate, harass, impersonate, stalk, threaten, bully or endanger any other User or distribute unsolicited commercial content, junk mail, spam, bulk content or harassment;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "to not share your Account with any other person and that any use of your Account by any other person is strictly prohibited, except for supervised use by a person under 18 through their parent’s or legal guardian’s Account as permitted under Part A clause ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "1",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". You must immediately notify the Company of any unauthorised use of your Account, password or email, or any other breach or potential breach of the Platform’s security;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "to not use the Platform for any purpose other than for the purpose of making arrangements to provide or receive services, including by not using the Platform:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "in a manner that is illegal or fraudulent or facilitates illegal or fraudulent activity (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "including requesting, offering, ordering, transporting, delivering, supplying or accepting any goods or services that are illegal, unsafe, age-restricted without appropriate verification, prohibited by us, or not permitted under applicable law",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "); and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "in connection with any commercial or money making or other promotional or marketing endeavours except those that are endorsed herein, or as approved in writing by the Company; ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "not to make any automated use of the Platform and you must not copy, reproduce, translate, adapt, vary or modify the Platform without the express written consent of the Company; ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "that",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company may change, suspend, withdraw or restrict any feature of the Platform or Services, including any Service Category, where reasonably necessary for operational, safety, security, legal, regulatory, commercial or technical reasons. We will give reasonable notice where practicable, having regard to the nature and urgency of the change",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ";",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "that information given to you through the Platform, by the Company or another User including a Service Provider, is general in nature and we take no responsibility for anything caused by any actions you take in reliance on that information; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "t",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "hat the Company may suspend or cancel your Account in accordance with clause 2(g) if you breach, or we reasonably suspect that you are likely to breach, this clause 3",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "POSTED MATERIALS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "4",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "WARRANTIES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "4.1",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "By providing or posting any information, materials or other content on the Platform (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Posted Material",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "), you represent and warrant that:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you are authorised to provide the Posted Material (including by being authorised to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "provide",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " any ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "services",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " that you represent you ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "provide",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ");",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Posted Material is accurate and true at the time it is provided;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "any Posted Material which is in the form of a review or feedback is honest, accurate and presents a fair view of the relevant person and/or your experience;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Posted Material is free from any harmful, discriminatory, defamatory or maliciously false implications and does not contain any offensive or explicit material;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Posted Material is not “passing off” of any ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "product or service and does not constitute unfair competition;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Posted Material does not infringe any Intellectual Property Rights, including copyright, trademarks, business names, patents, confidential information or any other similar proprietary rights, whether registered or unregistered, anywhere in the world;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Posted Material does not contain any viruses or other harmful code, or otherwise compromise the security or integrity of the Platform or any network or system; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Posted Material does not breach or infringe any applicable laws.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(h)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "LICENCE",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "4.2",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You grant to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " a perpetual, irrevocable, transferable, worldwide and royalty-free licence (including the right to sublicense) to use, copy, modify, reproduce and adapt any Intellectual Property Rights in any Posted Material in order for ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company to use, exploit or otherwise enjoy the benefit of such Posted Material",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If it is determined that you retain moral rights (including rights of attribution or integrity) in any Posted Material, you forever release ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " from any and all claims that you could assert against ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " by virtue of any such moral rights.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You indemnify ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "for reasonably incurred losses, damages, costs and expenses",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "incurred by the Company arising out of any third party claim that your Posted Material infringes any third party’s Intellectual Property Rights.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "REMOVAL",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "4.3",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You agree that you are responsible for keeping and maintaining records of Posted Material.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Company is not obliged to screen Posted Material before it is posted. However, the Company may review, restrict, edit, remove or disable access to any Posted Material, including a review, rating, listing, link, profile or other content, where we reasonably consider that it is unlawful, inaccurate, misleading, fraudulent, defamatory, abusive, discriminatory, unsafe, harmful, offensive, infringes another person’s rights, breaches this agreement or may expose the Company or another person to risk",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "REFUNDS, SERVICE INTERRUPTIONS AND CANCELLATIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "5",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "To the maximum extent permitted by law, the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Company will ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "not be responsible for loss arising because",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ":",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "a Customer ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "or Service Provider cancels, changes, delays or fails to complete an order, booking, delivery, ride, service or other transaction arranged through the Platform;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "a Service Provider is unavailable, fails to perform, or performs goods or services inadequately or differently from the relevant Service Listing;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Platform, a payment service, telecommunications service, mapping service or other third-party service is unavailable, interrupted or delayed; or",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "we suspend, withdraw or restrict a Service Category in accordance with this agreement,",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "except to the extent that the loss is caused by our failure to comply with a guarantee, obligation or liability that cannot lawfully be excluded, restricted or modified. Refunds, cancellations and chargebacks will be handled in accordance with applicable law, the relevant Service Provider’s disclosed cancellation and refund policy, and any applicable payment-provider process.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "VERIFICATION",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "6",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Verification",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "We may require a User, and in particular a Service Provider, driver or courier, to verify their identity, business details, licences, registrations, qualifications, insurances, vehicle details, bank-account details, right to work, compliance documents and any other information reasonably required by us for legal, safety, fraud-prevention, payment or Platform-standard purposes, using our own processes or an external identity or verification service ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Verification Service",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ").",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Your personal information and privacy",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") We will collect your personal information in accordance with our Privacy Policy as set out in clause ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "16",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". Where a Verification Service is used, you acknowledge and agree that: ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "we may contact and share your personal information with a Verification Service  to verify your details; ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you consent to us receiving, sharing and using this information to enable us to carry out the Verification Service.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Fees",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "We may charge reasonable fees for a Verification Service where those fees are disclosed on the Platform before they are charged",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Warranty and Indemnity",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") You acknowledge and agree that:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "we ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "may rely on, but do not guarantee the accuracy or completeness of, information provided by a Verification Service or a User;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "verification does not mean that we endorse, guarantee, employ, supervise or recommend a User, Service Listing or service; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you must promptly provide accurate verification information and notify us if any verified information becomes inaccurate, expires, is suspended, cancelled or otherwise ceases to be current",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ONLINE PAYMENT PARTNER",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "7",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We may use third-party online payment partner, currently ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Stripe",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Online Payment Partner",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") to collect payments on the Platform, including for our Services.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The processing of payments by the Online Payment Partner will be, in addition to this agreement, subject to the terms, conditions and privacy policies of the Online Payment Partner. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "You can find Stripe’s terms ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "at ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://stripe.com/au/legal/ssa",
+          "bold": false,
+          "italic": false,
+          "href": "https://stripe.com/au/legal/ssa"
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "and privacy policy at ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://stripe.com/au/privacy",
+          "bold": false,
+          "italic": false,
+          "href": "https://stripe.com/au/privacy"
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "To the maximum extent permitted by law, the Company is not responsible for loss, damage or injury arising from an act or omission of the Online Payment Partner, including a security, availability, processing or payment error, except to the extent caused by the Company’s negligence, fraud, wilful misconduct or breach of a non-excludable legal obligation",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We reserve the right to correct, or to instruct our Online Payment Partner to correct, any errors or mistakes in collecting your payment. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Y",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "ou acknowledge that the Company may facilitate payment collection, deductions of the Service Fee, refunds, reversals, chargebacks, adjustments and payouts through the Online Payment Partner in accordance with this agreement, the applicable Service Listing, the Online Payment Partner’s terms and applicable law",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "SERVICE LIMITATIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "8",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "While we make every effort to ensure that the information on the Platform is as up-to-date and accurate as possible, you acknowledge and agree that from time to time, you may encounter the following issues:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Platform may have errors or defects (or both, as the case may be);",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Platform may not be accessible at times;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "messages sent through the Platform may not be delivered promptly, or delivered at all;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "information you receive or supply through the Platform may not be secure or confidential; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "any information provided through the Platform may not be accurate or true.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "I",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "f you report a material technical problem with the Platform, we will use reasonable efforts to investigate and address the problem, having regard to its nature, severity and impact. We do not guarantee that the Platform will be uninterrupted, error-free, secure or continuously availabl",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "e.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "INTELLECTUAL PROPERTY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "9",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Company retains ownership of all materials developed or provided in connection with the Services, including text, graphics, logos, trade marks, business names, designs, icons, images, sound and video recordings, pricing, downloads, databases, software, user-interface elements and other Platform materials (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Service Content",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "), and reserves all rights in any Intellectual Property Rights owned or licensed by it that are not expressly granted to you",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You may make a temporary electronic copy of all or part of the Service Content for the sole purpose of viewing it and adapting it for the purpose of",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " using the Platform and Services in accordance with this agreement",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". You must not otherwise reproduce, transmit, adapt, distribute, sell, modify or publish the Service Content without prior written consent from the Company or as permitted by law.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "In this clause ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "9",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", “",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Intellectual Property Rights",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "” means all copyright, trade mark, design, patent, semiconductor and circuit layout rights, trade, business, company and domain names, confidential and other proprietary rights, and any other rights to registration of such rights whether created before or after the date of this agreement both in Australia and throughout the world.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "THIRD PARTY CONTENT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "10",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Platform may contain text, images, data and other content provided by a third party and displayed on the Platform (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Third Party Content",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "). The Company accepts no responsibility for Third Party Content and makes no representation, warranty or guarantee about the quality, suitability, accuracy, reliability, currency or completeness of Third Party Content.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "THIRD PARTY TERMS SUPPLIERS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "11",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "we",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "need",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " to acquire goods or services supplied by a third party, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "you",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " may be subject to the terms and conditions of that third party (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Third Party Terms",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ").",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If we notify you of applicable Third Party Terms, including by making them available through the Platform or by providing a link, you must comply with those Third Party Terms to the extent they apply to your use of the relevant Platform function or third-party service.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If you do not agree to Third Party Terms that are necessary for a particular Platform function, we may be unable to provide that function to you. You are not required to accept Third Party Terms for optional advertising, analytics or tracking technologies in order to access unrelated core Platform functionality, except where those technologies are strictly necessary for the requested function or the operation or security of the Platform",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "DISPUTES BETWEEN USERS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "12",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You should direct any complaint relating to another User to that User. Users must take all reasonable steps to resolve any dispute with another User with that User.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If any issue or problem relating to the Platform remains unresolved after directing a complaint to a relevant User, or if the complaint does not relate to another User, you must report it to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " via",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "support@nabya.com.au",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " We will assess the complaint and attempt to quickly and satisfactorily resolve it.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Each party will bear its own costs of making or responding to a complaint or dispute, unless otherwise agreed or determined by a court, tribunal or mediator",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If a dispute between Users is not resolved directly, the Company may, but is not required to, assist the Users to resolve the dispute or appoint an independent mediator where appropriate. The costs of mediation will be dealt with as agreed by the parties to the dispute or otherwise determined by the mediator",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " reserves the right to hold funds in relation to a dispute until the dispute is resolved by the relevant parties or by a mediator or arbitrator.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "you have a dispute with the Company, you must first give us written notice of the dispute and the parties must try in good faith to resolve it through discussion. If the dispute is not resolved within 14 business days after notice, either party may refer the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "dispute to mediation before commencing court proceedings, except where urgent interlocutory or injunctive relief is sought, a party exercises a statutory right, or a complaint is made to a regulator, tribunal or other authority with jurisdiction",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You may close your Account or discontinue your use of the Platform in accordance with Part A clause ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "18",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". The Company may suspend, restrict or cancel your Account in accordance with Part A clauses ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "2",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "and ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "18",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "SECURITY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "13",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Company does not accept responsibility for loss or damage to computer systems, mobile phones or other electronic devices arising in connection with your use of the Platform. You should take your own precautions to ensure that the process you employ to access the Platform does not expose you to the risk of viruses, malicious computer code or other forms of interference.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "DISCLAIMER",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "14",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Marketplace and introduction service",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") The Company operates the Platform as an intermediary marketplace that facilitates introductions, listings, orders, bookings, communications and payment processing between Customers and Service Providers in relation to food delivery, eligible pharmacy and medication products, rides and transport, groceries, parcels, laundry, trades, shopping and other services made available through the Platform. Unless we expressly state otherwise, the relevant Service Provider, and not the Company, is the supplier of the underlying goods or services and is responsible for fulfilling the relevant order, booking or service. The Company is not a party to the contract between a Customer and a Service Provider for the underlying goods or services, except to the extent that applicable law provides otherwise",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Limitation of Liability",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "To the maximum extent permitted by law and subject to clauses 14(c), 14(d) and 14(e), the total aggregate liability of the Company to you for all claims arising out of or in connection with this agreement, the Platform or the Services is limited to the greater of:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the amount paid by you to the Company through the Platform in the 3 months immediately before the event giving rise to the claim; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "$100.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Clause ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "14(b)",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "does not limit your liability to the Company for loss arising from your fraud, wilful misconduct, infringement of the Company’s or a third party’s Intellectual Property Rights, breach of clause 4, breach of confidentiality, misuse of personal information, unauthorised use of the Platform, or failure to pay amounts properly due under this agreement",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Disclaimer",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Subject to clause 14(e), and to the maximum extent permitted by law, the Company does not make any representation or warranty that the Platform will be uninterrupted, error-free, secure, available at all times, or suitable for your particular purposes. The Company does not endorse, guarantee, supervise, control or warrant any Service Provider, Customer, listing, goods, services, delivery, ride, product, content or transaction made available through the Platform",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Consumer Law",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Nothing in this agreement is intended to limit the operation of the Australian Consumer Law contained in the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Competition and Consumer Act 2010",
+          "bold": false,
+          "italic": true,
+          "href": null
+        },
+        {
+          "text": " (Cth) (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "ACL",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "). Under the ACL, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "you",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " may be entitled to certain remedies (like a refund, replacement or repair) if there is a failure with the goods or services provided.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Consequential Loss",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") To the maximum extent permitted by law, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "will ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "not ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "be liable for any incidental, special or consequential loss or damages, or damages for loss of data, business or business ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "opportunity",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", goodwill, anticipated savings, profits or revenue in connection with this agreement or any goods or services provided by the Company, except:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "in relation to a party’s liability for fraud, personal injury, death or loss or damage to tangible property; or",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "to the extent this liability cannot be excluded under the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Competition and Consumer Act 2010",
+          "bold": false,
+          "italic": true,
+          "href": null
+        },
+        {
+          "text": " (Cth).",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "CONFIDENTIALITY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "15",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You agree that:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "no information owned by ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", including system operations, documents, marketing strategies, staff information and client information, may be disclosed or made available to any third parties; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "all communications involving the details of other ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "users",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " on this Platform",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and of the Service Provider",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " are confidential, and must be kept as such by you and must not be distributed nor disclosed to any third party.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "PRIVACY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "16",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You agree to be bound by the clauses outlined in the Company’s Privacy Policy, which can be accessed ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "at ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://nabya.com.au/privacy",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "COLLECTION NOTICE",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "17",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "collect personal information about you to enable you to access and use the Platform, create and manage your Account, facilitate orders, bookings, payments and payouts, verify identity and compliance information, provide customer support, protect safety and security, prevent fraud, communicate with you, improve the Platform and for the other purposes set out in our Privacy Policy.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Our Privacy Policy contains information about how we collect, use, hold and disclose personal information, including to Service Providers, Customers, Stripe and other service providers, and how you may access or correct your personal information or make a privacy complaint",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "TERMINATION",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "18",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "A ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "User may close their Account at any time using the Platform’s functionality, subject to completing or resolving any outstanding order, booking, payment, payout, chargeback, refund, complaint, dispute, safety or compliance matter. The Company may suspend or terminate an Account in accordance with",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " Part A",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " clause ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "2",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "a User wants to close their Account and the Platform does not provide functionality to do so, the User may give written notice to the Company. The Company will process the request within a reasonable time, subject to ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the preceding paragraph",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and any period for which we are required or permitted to retain information under applicable law or our Privacy Policy",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "In the event that a User’s Account is terminated:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the User’s access to all posting tools on the Platform will be revoked;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the User will be unable to view the details of all other Users (including contact details, geographic details, any other personal details and service listings or requests); and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the User may be unable to view the details of other Service Providers (including contact details, geographic details and any other details), and all service listings previously posted by the respective User will also be removed from the Platform.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Notwithstanding termination or expiry of your Account, this agreement, or any other membership you hold in connection with the Platform, the provisions of Part A and any other provision in this agreement which by its nature would reasonably be expected to be complied with after termination or expiry, will continue to apply.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "TAX",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "19",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Company is registered for GST with effect from 16 October 2026. GST on the Company’s own platform services, including its Service Fee and Platform Fee, is accounted for separately from any GST on goods or services supplied by independent Service Providers. The Company’s GST ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "registration does not, by itself, determine whether GST applies to a Service Provider’s underlying supply. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Each Service Provider is responsible for determining, collecting, reporting and remitting all taxes, duties, levies and charges, including GST where applicable, arising from its supply of goods or services to Customers. Each Customer is responsible for paying all amounts, including GST and other charges, disclosed to them through the Platform. The Company is responsible only for taxes properly payable by it in relation to its Service Fee or other amounts it charges. Nothing in this clause prevents the Company from making deductions, issuing records or reporting information where required by applicable law, the Online Payment Partner or a government authorit",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "y",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "RECORD / AUDIT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "20",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "To the extent permitted by law, the Company reserves the right to keep all records of any and all transactions and communications made through this Platform between you and other Users (including conversations, user posts, job request bids, comments, feedback, cookies, and I.P. address information) for administration purposes and also holds the right to produce these records in the event of any legal dispute involving the Company.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "NOTICES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "21",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "A notice or other communication to a party under this agreement must be:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "in writing and in English; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "delivered via email to the other party, to the email address specified in this agreement, or if no email address is specified in this agreement, then the email address most regularly used by the parties to correspond regarding the subject matter of this agreement as at the date of this agreement (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Email Address",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "). The parties may update their Email Address by notice to the other party.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Company’s contact email address is support@nabya.com.au. Despite this clause, the Company will not notify Users of changes to its bank-account details through ordinary email. Any legitimate changes will be communicated and verified through appropriate official and secure channels.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Unless the party sending the notice knows or reasonably ought to suspect that an email was not delivered to the other party’s Email Address, notice will be taken to be given:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "24 hours after the email was sent, unless that falls on a Saturday, Sunday or a public holiday in the state or territory whose laws govern this agreement, in which case the notice will be taken to be given on the next occurring business day in that state or territory; or",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "when replied to by the other party,",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "whichever is earlier.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " may retain and disclose records where reasonably necessary for the operation of the Platform, fraud prevention, safety, dispute resolution, legal compliance, regulatory reporting, enforcement of this agreement or as otherwise described in our Privacy Policy.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "GENERAL",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "GOVERNING LAW AND JURISDICTION",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.1",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "This agreement is governed by the law applying in ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "New South Wales, Australia",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". Each party irrevocably submits to the exclusive jurisdiction of the courts of ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "New South Wales, Australia",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and courts of appeal from them in respect of any proceedings arising out of or in connection with this agreement. Each party irrevocably waives any objection to the venue of any legal process on the basis that the process has been brought in an inconvenient forum.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "WAIVER",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.2",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "No party to this agreement may rely on the words or conduct of any other party as a waiver of any right unless the waiver is in writing and signed by the party granting the waiver.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "SEVERANCE",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.3",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Any term of this agreement which is wholly or partially void or unenforceable is severed to the extent that it is void or unenforceable. The validity and enforceability of the remainder of this agreement is not limited or otherwise affected.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "JOINT AND SEVERAL LIABILITY",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.4",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "An obligation or a liability assumed by, or a right conferred on, two or more persons binds or benefits them jointly and severally.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ASSIGNMENT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.5",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "A party cannot assign, novate or otherwise transfer any of its rights or obligations under this agreement without the prior written consent of the other party.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "COSTS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.6",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Except as otherwise provided in this agreement, each party must pay its own costs and expenses in connection with negotiating, preparing, executing and performing this agreement.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ENTIRE AGREEMENT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.7",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "This agreement embodies the entire agreement between the parties and supersedes any prior negotiation, conduct, arrangement, understanding or agreement, express or implied, in relation to the subject matter of this agreement.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "INTERPRETATION",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "22.8",
+      "level": 1,
+      "heading": 2
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "singular and plural",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") words in the singular includes the plural (and vice versa);",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "gender",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") words indicating a gender includes the corresponding words of any other gender;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "defined terms",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") if a word or phrase is given a defined meaning, any other part of speech or grammatical form of that word or phrase has a corresponding meaning;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "person",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to “person” or “you” includes an individual, the estate of an individual, a corporation, an authority, an association, consortium or joint venture (whether incorporated or unincorporated), a partnership, a trust and any other entity;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "party",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to a party includes that party’s executors, administrators, successors and permitted assigns, including persons taking by way of novation and, in the case of a trustee, includes any substituted or additional trustee;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "this agreement",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to a party, clause, paragraph, schedule, exhibit, attachment or annexure is a reference to a party, clause, paragraph, schedule, exhibit, attachment or annexure to or of this agreement, and a reference to this agreement includes all schedules, exhibits, attachments and annexures to it;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "document",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") a reference to a document (including this agreement) is to that document as varied, novated, ratified or replaced from time to time;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "headings",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") headings and words in bold type are for convenience only and do not affect interpretation;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(h)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "includes",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") the word “includes” and similar words in any form is not a word of limitation; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "adverse interpretation",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") no provision of this agreement will be interpreted adversely to a party because that party was responsible for the preparation of this agreement or that provision.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(j)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "\n",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Service Providers",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "Part B",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "ELIGIBILITY AND QUALIFICATIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "1",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "must comply with all applicable age, identity, consent, delivery, supervision and other legal requirements that apply to the goods or services you offer through the Platform. You must not supply, deliver or provide age-restricted goods or services to a person unless you have completed any verification required by law or by the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(k)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If in any Service Listing, Account or other information you state or imply that you hold a qualification, licence, registration, permit, accreditation, insurance policy, vehicle approval, business registration or other authorisation (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Qualifications",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "), you warrant that you hold and will maintain the relevant Qualifications for the goods or services you offer. If requested, you must promptly provide the Company with evidence of the Qualifications and immediately notify the Company if any Qualification expires, is suspended, cancelled, restricted or ceases to be current",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(l)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You must maintain all insurance required by law and any insurance reasonably required by the Company for your Service Category, including, where applicable, public liability, professional indemnity, product liability, motor vehicle, compulsory third-party, workers compensation, goods-in-transit or other insurance. You must provide evidence of insurance when requested by the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(m)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "SERVICE LISTINGS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "23",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You acknowledge and agree that:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you must use your best endeavours to provide as much information as possible in any listing you submit to the Platform in which you offer to provide services (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Service Listing",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ");",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Company may choose not to accept any Service Listing you submit to the Platform, and the Company may limit the number of Service Listings you can submit to the Platform;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "any information you supply in a Service Listings must be true, timely and accurate; ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you must take all reasonable steps to complete the services as described in every Service Listing that is accepted by a Customer, including by not cancelling any part of such a Service Listing;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you must deal with any dispute with a Customer in accordance with ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the “DISPUTES BETWEEN USERS” ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "clause ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "in",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Part A",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ";",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "any additional terms and conditions relating to a Service Listing, or a quote provided via the Platform, are solely between you and the relevant Customer and do not involve the Company in any way, except that they must not be inconsistent with your or the Customer’s obligations under this agreement; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you must not list, offer, promote, sell, supply, transport or deliver any goods or services that are illegal, unsafe, prohibited by law, prohibited by the Company, counterfeit, stolen, age-restricted without lawful verification, dangerous, or otherwise unsuitable for supply through the Platform",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you must clearly disclose in each Service Listing all material information relevant to the Customer’s decision to order or book, including price, applicable taxes, fees, availability, cancellation terms, delivery or service area, estimated timing, limitations, restrictions and any legal or safety requirements.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(h)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "PROVISION OF SERVICES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "24",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You must ensure that all services specified in a Service Listing that is accepted by a Customer are provided: ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "in accordance with all applicable laws, regulations, tax obligations and industry standards; ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "with due care and skill and in a professional, punctual and diligent manner;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "so that the services are fit for their intended purpose;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "on the date and at the times set out in the Service Listing",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ";",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iv)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "safely, lawfully and in accordance with all applicable licences, registrations, permits, insurance requirements, health and safety standards, food standards, transport requirements, pharmacy and medicines requirements, privacy laws and industry standards applicable to the relevant Service Category",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(v)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "without engaging in unsafe conduct, harassment, discrimination, violence, intoxication, unlawful conduct, misuse of personal information or conduct that may reasonably bring the Company or the Platform into disrepute.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(vi)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "acknowledge and agree that",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " a Customer",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " may",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " review any Service Listing or services you provide under a Service Listing on the Platform ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "subject to the Posted Material requirements in ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Part A",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If a Customer requests to reschedule the delivery time for the services listed in a Service Listing, you may choose to accept or reject such a request.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "FEES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "25",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Viewing the Platform and posting a Service Listing is free.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " must state the total price of the goods or services offered through each Service Listing, including any applicable GST and other mandatory charges (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Quoted Amount",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "). ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "For each order, booking or Service Listing accepted by a Customer, we will charge the relevant Service Provider a commission (Service Fee) as follows: merchants must pay 14% of the applicable goods or services price, excluding any separately charged delivery fee; couriers must pay 20% of the separately charged delivery fee, which we will retain, with the remaining 80% allocated to the courier; and drivers and transport providers must pay 14% of the applicable ride fare. Each commission is calculated on the GST-exclusive value of the relevant goods or services price, delivery fee or ride fare, where applicable. The Customer’s Platform Fee is separate from these commissions and is not included in their calculation.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": " When a Customer accepts a Service Listing, they will be prompted to pay the Quoted Amount and any separately disclosed Platform Fee, delivery fee, booking fee, surcharge or other applicable charge (together, the Service Listing Fee). The Customer pays the Platform Fee to the Company for its platform services and any separately charged delivery fee for the relevant courier’s delivery services. The relevant Service Provider, not the Customer, is responsible for paying the Service Fee to the Company",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Subject to any refund, cancellation, chargeback, dispute, fraud, legal-compliance, reserve or adjustment rights under this agreement, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "the portion of the Service Listing Fee attributable to your goods or services, excluding the Customer’s Platform Fee and amounts attributable to another Service Provider, less the Service Fee payable by you and any other disclosed deductions (",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Your Fee",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ")",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "will be processed through your Online Payment Partner account and paid to your nominated bank account in accordance with the Online Payment Partner’s terms and conditions.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "appoint the Online Payment Partner as your limited collection agent solely for the purpose of accepting Your Fee from the Customer;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "agree that payment made by a Customer to the Online Payment Partner, acting as your collection agent, is considered payment made directly to you; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "agree that payouts to your nominated bank account will be made in accordance with the Online Payment Partner’s payout timing and terms, which may vary depending on your location and account status. The Online Payment Partner’s current payment terms are available at",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://docs.stripe.com/payouts",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We may change or waive the Service Fee by giving you at least 14 days’ written notice, unless a shorter period is reasonably necessary to comply with law, address fraud or security risk, or reflect a change required by the Online Payment Partner. If a change materially adversely affects you, you may close your Account before the change takes effect, subject to completing any outstanding obligations",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Any GST applicable to your underlying supply of goods or services must be included in the Quoted Amount and must not be added to it again. The Service Fee is calculated on the GST-exclusive value of the relevant goods or services price, delivery fee or ride fare, where applicable, and not on any GST included in that amount. The GST treatment of the Company’s Service Fee is separate from the GST treatment of your underlying supply.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "REFUNDS & CANCELLATIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "26",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Without limiting or otherwise affecting the terms of this agreement, if you wish to cancel a service set out in an accepted Service Listing, before you have performed all the relevant services, you must contact us using the Platform’s functionality, including by ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "providing ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "details as to why you are cancelling. If the Company decides to investigate your request, you must provide assistance and information to the Company as reasonably requested.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You must ensure that your cancellation policy and refund policy in relation to you or Customers cancelling an accepted Service Listing is in compliance with all applicable laws",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", such as the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Australian Consumer Law",
+          "bold": false,
+          "italic": false,
+          "href": "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel"
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "we reasonably consider that a cancellation, refund, chargeback, fraud allegation, safety concern, legal-compliance issue, pricing error or dispute requires investigation, you must promptly provide information and reasonable assistance. We may, acting reasonably and to the extent permitted by law, delay, withhold, reverse or adjust Your Fee or future payouts while the matter is investigated or resolved",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If the Company decides to accept a request to cancel a service set out in an accepted Service Listing, or otherwise determines that a refund, reversal or adjustment is required or appropriate, the Company may, acting reasonably and to the extent permitted by law, take one or more of the following actions:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "suspend or cancel your Account or Service Listing",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "in accordance with Part A clauses ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "2",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " and ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "18",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ";",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "issue or arrange a refund, partial refund, reversal or other adjustment to the relevant Customer where required by law, reasonably appropriate under the relevant cancellation or refund policy, or required by the Online Payment Partner; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "recover from you any amount paid or refunded to a Customer that relates to your goods, services, acts, omissions or breach of this agreement, including by deduction from amounts otherwise payable to you",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Service Fee is non-refundable for change of mind. However, the Company may, acting reasonably, issue a refund of the Service Fee in appropriate circumstances or where required by applicable law",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "must comply with the process set out in this clause in the event of a pricing error in a Service Listing",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "BYPASSING",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "27",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You agree that while you are a Service Provider on the Platform, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "during your use of the Platform and for 12 months after your Account is suspended or cancelled",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", you will not, either directly or indirectly, solicit or attempt to solicit any business, work, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "income or other benefit, from any Customer whom you came to know about, or with whom you provided goods or services to directly or indirectly, by using the Platform. This provision will apply whether or not the Customer or their representative is still active on the Platform.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Company may, acting reasonably and in accordance with Part A clauses 2 and 18, cancel your Account and suspend you from using the Platform if it finds or suspects that you have breached or are in breach of this clause. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "BINDING CONTRACT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "28",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "agree that when a Customer places an order, makes a booking or otherwise accepts a Service Listing through the Platform, the Customer makes an offer to enter into a contract with you for the relevant goods or services at the price and on the terms disclosed through the Platform. A contract between you and the Customer is formed when you accept the order or booking through the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Platform, or otherwise confirm acceptance through the Platform. The Company is not a party to that contract, except to the extent required by applicable la",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "w",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "WARRANTIES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "29",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "By listing yourself as a Service Provider on the Platform, posting a Service Listing or responding to a Service Request, you represent and warrant that:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you are able to fulfil the requirements of the services specified in the Service Listing or Service Request;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you will provide services to each Customer:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "using suitably qualified and trained personnel exercising due care and skill in a professional, efficient, diligent and safe manner, and to the best industry standards; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "in compliance with all applicable laws; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "you, your personnel, contractors, drivers and couriers are fit and proper to provide the relevant goods or services, and you have not omitted to disclose to the Company any matter that would reasonably affect your legal ability, safety suitability or compliance status to provide those goods or services through the Platfor",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "m",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ";",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "where ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "you provide rides, transport, delivery or courier services, you will ensure that each driver holds all licences, approvals and insurances required by law, uses a roadworthy and properly maintained vehicle, complies with all applicable road and transport laws, and does not operate while affected by alcohol, drugs, fatigue or any condition that may make the service unsafe",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ";",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "where ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "you provide food, grocery, pharmacy, medication, retail or other goods, you will ensure that the goods are lawfully supplied, accurately described, appropriately stored, packaged, handled and delivered, and comply with all applicable product, food, medicines, consumer, health and safety laws",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(e)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "\n",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Customers",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "Part C",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "SERVICE LISTINGS, SERVICE REQUESTS AND FEES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "1",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You acknowledge and agree that:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(f)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "if you respond to a Service Listing or confirm a Service Request once a Service Provider responds to it, that will constitute your offer and intention to enter into a contract with the Service Provider;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "for each ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "order, booking or other transaction you make through the Platform that is accepted by the relevant Service Provider, the Quoted Amount and any separately disclosed ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " service fee, delivery fee, booking fee, surcharge or other applicable charge may be debited from your selected payment method",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "any",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "terms and conditions relating to the underlying goods or services, including cancellation, refund, delivery or service terms disclosed by a Service Provider, are between you and the relevant Service Provider and do not involve the Company, except to the extent those terms are inconsistent with your or the Service Provider’s obligations under this agreement or applicable law",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(iii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "When you submit a Service Request on the Platform, you must: ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(g)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "only submit requests that are bon",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "a",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " fide and accurate; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(i)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "truthfully fill out all the information requested by the Platform in relation to the Service Request. ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(ii)",
+      "level": 4,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "PAYMENT",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "30",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Payment obligations",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Unless otherwise stated through the Platform, you must pay all amounts disclosed for an accepted order, booking or Service Listing, including the Quoted Amount and any applicable ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " service fee, delivery fee, booking fee, surcharge, tax or other disclosed charge, using the payment method made available through the Platform",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "The NABYA service fee payable by a Customer to the Company for its platform services is referred to as the Platform Fee. The Platform Fee is a fixed A$2.20 per applicable customer order, inclusive of GST, comprising A$2.00 excluding GST and A$0.20 GST",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ". Any applicable Platform Fee, including any updated amount, will be disclosed to you before you commit to the relevant order or transaction. A change to the Platform Fee will not apply retrospectively to an order or transaction already accepted.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Card surcharges",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") (a) Our Online Payment Partner does not apply surcharges to payments made using the eftpos, Mastercard, or Visa networks (including debit, prepaid, and credit cards).",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "\n(b) Where permitted by law, Our Online Payment Partner may, at the time a payment is processed, apply a surcharge to payments made using any payment method that is not subject to the RBA surcharging restrictions - for example American Express, Diners Club, or similar. Any such surcharge will not exceed our Online Payment Partner's cost of acceptance for that payment method.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "\n(c) For the purposes of this clause, the \"",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "RBA surcharging restrictions",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "\" means the restrictions on payment surcharges imposed or administered by the Reserve Bank of Australia under the ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Payment Systems (Regulation) Act 1998",
+          "bold": false,
+          "italic": true,
+          "href": null
+        },
+        {
+          "text": " (Cth), and any associated standards, determinations, network rules, or instruments in force from time to time.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "(",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Pricing errors",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ") In the event that we discover an error or inaccuracy in any price at which your order was purchased via the Platform, we will attempt to contact you and inform you of this as soon as possible. Subject to agreement with the Service Provider, you will then have the option of purchasing the relevant services at the correct price, or cancelling your order. If you choose to cancel your order and payment has already been debited, the full amount will be credited back to your original method of payment.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "CANCELLATIONS",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "31",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Subject to applicable law, the Company will not be responsible for loss arising because a Service Provider cancels, delays, changes or fails to complete an agreed Service Listing, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "order or booking. Your rights against the Service Provider, and any applicable refund, cancellation or other remedies, will be determined under applicable law and the relevant Service Provider’s disclosed cancellation and refund policy",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " you wish to cancel goods or services specified in an agreed Service Listing, order or booking before they have been performed or delivered, you must use the Platform’s cancellation functionality where available or contact the relevant Service Provider through the Platform. If the Company investigates the cancellation, you must provide reasonable assistance and information",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "If ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "y",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "ou cancel an agreed Service Listing, order or booking, whether the Quoted Amount, ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " service fee or other amount is refundable will depend on applicable law, the relevant Service Provider’s disclosed cancellation and refund policy, the circumstances of the cancellation and any applicable Online Payment Partner process",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "LINKED BUSINESSES",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "32",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You acknowledge and agree that:",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the Platform provides links and introductions to Service Providers owned and operated by third parties that are not under the control of the Company;",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "the provision by the Company of introductions to Service Providers does not imply any endorsement or recommendation by the Company of any Service Provider; ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "while the Company may carry out verification processes, it does not guarantee the certification, licensing, competence, solvency, identity, conduct, availability, quality, safety or information of any Service Provider listed on the Platform",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "; and",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(c)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "any contract for underlying goods or services formed through the Platform is between you and the relevant Service Provider and does not involve the Company, except to the extent required by applicable law",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(d)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "COMMUNICATION OUTSIDE THE PLATFORM",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "33",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "You ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "must not use contact information obtained through the Platform to arrange transactions with a Service Provider outside the Platform for the purpose of avoiding the Platform, the Service Fee or other charges. This does not prevent communications reasonably necessary to complete an accepted order, booking, delivery, ride or service",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ".",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(a)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "The Company may, acting reasonably and in accordance with Part A clauses ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "2",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "and ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "18",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": ", suspend or cancel your Account if it reasonably considers that you have breached this clause.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "(b)",
+      "level": 3,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [],
+      "label": "",
+      "level": 0,
+      "heading": null
+    }
+  ]
+}

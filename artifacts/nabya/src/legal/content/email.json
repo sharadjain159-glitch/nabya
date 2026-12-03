@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "id": "email",
+    "title": "Email Disclaimer",
+    "route": "/email-disclaimer",
+    "version": "2026-10-22",
+    "sourceFile": "0_2026.10.22_-_Email_Disclaimer_-_Nabya_(PR-036281-001)_-_Fin_1792793646785.docx",
+    "sourceSha256": "61d824184ef6326d11a1dc5b87c55564f892e7723dea8045c214002db72ebc98",
+    "textSha256": "e0dad5a30a475758b8729ecdc7322c36cb83e7e5f7802e87ee7fd9007b533807",
+    "sourceCharacters": 797,
+    "download": "/legal/2026-10-22/email.docx",
+    "publicationSha256": "a55371d09a48f1cf29711d41e07654fd7f768dcac2b90df63b3b7aaa797a0579",
+    "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Disclaimer for Emails",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": 1
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "NABYA",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "Pty Ltd (ACN 702 890 784; ABN ",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "21 702 890 784",
+          "bold": true,
+          "italic": false,
+          "href": "https://abr.business.gov.au/ABN/View?id=21702890784"
+        },
+        {
+          "text": "), trading as ",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "NABYA",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": " ",
+          "bold": true,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "The contents of this email are confidential and for the intended recipient only. If you have received this email in error, please delete it.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "Our liability for information contained in this email is limited in accordance with our commercial agreements with you, and the terms and conditions on our website: ",
+          "bold": false,
+          "italic": false,
+          "href": null
+        },
+        {
+          "text": "https://nabya.com.au/",
+          "bold": false,
+          "italic": false,
+          "href": "https://nabya.com.au/"
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    },
+    {
+      "type": "paragraph",
+      "runs": [
+        {
+          "text": "We will not notify you of changes to our bank account details through ordinary email. Any legitimate changes will be communicated and verified through appropriate official and secure channels. If you receive an email requesting payment into a different NABYA bank account, please don’t make any payments before independently verifying the request by calling us on +61 469 880 049.",
+          "bold": false,
+          "italic": false,
+          "href": null
+        }
+      ],
+      "label": "",
+      "level": 0,
+      "heading": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "version": "2026-10-22",
+  "ownerApproved": true,
+  "documents": [
+    {
+      "id": "marketplace",
+      "title": "Marketplace Platform Terms & Conditions",
+      "route": "/terms",
+      "version": "2026-10-22",
+      "sourceFile": "0_2026.10.22_-_Marketplace_Platform_Terms_&_Conditions_-_Naby_1792793685027.docx",
+      "sourceSha256": "5ef901395874a46919c6b68aa7ce9f04a86cfd5f9e98f8851def919c8a0db517",
+      "textSha256": "62313a86809684f48abce11ec066f89914a1d27ec757e9241e68ffed96f59864",
+      "sourceCharacters": 51989,
+      "download": "/legal/2026-10-22/marketplace.docx",
+      "publicationSha256": "f190d6f44354b06a8cbfe953f65010f2e41c49f2ef0f9850ee5ad21902d9b317",
+      "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+    },
+    {
+      "id": "website",
+      "title": "Website Terms & Conditions",
+      "route": "/website-terms",
+      "version": "2026-10-22",
+      "sourceFile": "0_2026.10.22_-_Website_Terms_&_Conditions_-_Nabya_(PR-036281-_1792793567840.docx",
+      "sourceSha256": "bac4f7d3f08e6fc45958f8fa5ded31882fd481a05c41a95841160bb2b3ea39bb",
+      "textSha256": "5b1ad0c5e5827b4f3710cd5b80f713f3da2ee905dc9fe1b51a70e67384cf5d09",
+      "sourceCharacters": 10229,
+      "download": "/legal/2026-10-22/website.docx",
+      "publicationSha256": "bc38faa0d8a7cd03aa169834d1b272f303d939a4d6a955b249842db8025a1b6a",
+      "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy Policy",
+      "route": "/privacy",
+      "version": "2026-10-22",
+      "sourceFile": "0_2026.10.22_-_Privacy_Policy_-_Nabya_(PR-036281-001)_-_Final_1792793593354.docx",
+      "sourceSha256": "a895767cc078bbb96f7793d9085bc92ef8f0225b80318e316875e8092150694a",
+      "textSha256": "276a79acea43c0363f929d2387b0cea04b1f0374abfb653b7125c65a6755623b",
+      "sourceCharacters": 14561,
+      "download": "/legal/2026-10-22/privacy.docx",
+      "publicationSha256": "0ed6234c1339eb089ee2686248d940b1f2aa86e7e836f7ee64c40358f58f7345",
+      "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies Policy",
+      "route": "/cookies",
+      "version": "2026-10-22",
+      "sourceFile": "0_2026.10.22_-_Cookies_Policy_(Standard)_-_Nabya_(PR-036281-0_1792793630425.docx",
+      "sourceSha256": "c9dd500682266fcfc5ee006ac10674024d6ea176e77445294353b7978d0226ce",
+      "textSha256": "81758d36b18fb85fa7e3c1870e9d39e39a00471569f3b20b18806a272d51f351",
+      "sourceCharacters": 7433,
+      "download": "/legal/2026-10-22/cookies.docx",
+      "publicationSha256": "9fa06c74c3c5352a7d7329743a9c2f4722c629b12bbbab10af3f3560c387aba9",
+      "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+    },
+    {
+      "id": "email",
+      "title": "Email Disclaimer",
+      "route": "/email-disclaimer",
+      "version": "2026-10-22",
+      "sourceFile": "0_2026.10.22_-_Email_Disclaimer_-_Nabya_(PR-036281-001)_-_Fin_1792793646785.docx",
+      "sourceSha256": "61d824184ef6326d11a1dc5b87c55564f892e7723dea8045c214002db72ebc98",
+      "textSha256": "e0dad5a30a475758b8729ecdc7322c36cb83e7e5f7802e87ee7fd9007b533807",
+      "sourceCharacters": 797,
+      "download": "/legal/2026-10-22/email.docx",
+      "publicationSha256": "a55371d09a48f1cf29711d41e07654fd7f768dcac2b90df63b3b7aaa797a0579",
+      "publicationNote": "Publication copy: review comments and document-author metadata removed; legal wording unchanged. Source hash identifies untouched upload."
+    }
+  ]
+}
